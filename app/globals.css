@@ -838,30 +838,111 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 @media (max-width: 600px) { .cella-project-grid, .cella-quote-grid { grid-template-columns: 1fr; } .cella-project-grid { gap: 34px; } .cella-project-info h3 { font-size: 1.8rem; } .cella-quote-grid { gap: 38px; } .cella-hero-visual { min-height: 360px; } .cella-visual-caption { left: 20px; right: 20px; font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } .scroll-fade { opacity: 1 !important; transform: none !important; } }
 @media print { header, footer, nav { display: none !important; } }
-.cella-cover-hero{position:relative;min-height:760px;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:160px 5% 130px;isolation:isolate;background:#101014;color:#fff}
-.cella-cover-media{position:absolute;inset:0;z-index:-3;overflow:hidden}.cella-cover-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#05040966 0%,#05040955 25%,#05040988 68%,#050409cc 100%)}
-.cella-cover-copy{text-align:center;max-width:950px}.cella-cover-copy>.cella-eyebrow{color:#eeebf4;margin-bottom:30px;text-shadow:0 1px 8px #000}.cella-cover-copy h1{font-size:clamp(4.7rem,9vw,9rem);line-height:.99;letter-spacing:-.045em;font-weight:600;text-shadow:0 3px 24px #0003}.cella-cover-copy>p:not(.cella-eyebrow){font-size:clamp(1rem,1.7vw,1.3rem);line-height:1.7;color:#f4f1f9;margin:28px auto 0}.cella-cover-copy .cella-actions{justify-content:center;margin-top:35px;gap:20px 32px}.cella-cover-copy .cella-button{background:#f5f3f9;color:#18121f}.cella-cover-copy .cella-button:hover{background:#d9bfff}.cella-cover-location{position:absolute;bottom:35px;left:5%;right:200px;display:flex;gap:24px;justify-content:space-between;font-size:.7rem;line-height:1.8;letter-spacing:.12em;color:#eee8f5}.cella-cover-toggle{position:absolute;right:5%;bottom:30px;display:flex;gap:10px;align-items:center;justify-content:center;min-height:44px;border:1px solid #fff8;color:#fff;background:#08060a66;backdrop-filter:blur(12px);padding:10px 16px;font-size:.75rem;cursor:pointer}.cella-cover-toggle:hover{background:#08060aaa}
-@media(max-width:800px){.cella-cover-hero{padding:150px 5% 125px;min-height:100svh}.cella-cover-copy h1{font-size:clamp(4rem,14vw,6.5rem)}.cella-cover-copy>.cella-eyebrow{font-size:.7rem;letter-spacing:.13em}.cella-cover-location{right:175px;bottom:33px;display:block;font-size:.65rem}.cella-cover-location span{display:none}.cella-cover-toggle{font-size:.7rem;padding:10px 12px}}
+/* The original film fills the opening screen behind the floating navigation. */
+.cella-film-header nav {
+  max-width: none;
+  padding: clamp(1.1rem, 2.2vw, 2rem) clamp(1.25rem, 2.4vw, 2.5rem);
+}
+
+.cella-film-wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: white;
+  font-family: var(--font-body), Arial, sans-serif;
+  font-size: clamp(2.35rem, 4.2vw, 4rem);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -.075em;
+}
+
+.cella-cover-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 7rem 1.25rem;
+  color: white;
+  background: #101014;
+}
+
+.cella-cover-media,
+.cella-cover-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cella-cover-media { z-index: -2; overflow: hidden; }
+.cella-cover-shade {
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(9 7 15 / 55%), rgb(9 7 15 / 49%) 35%, rgb(9 7 15 / 54%) 70%, rgb(9 7 15 / 38%));
+}
+
+.cella-cover-copy { text-align: center; }
+.cella-cover-copy h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.cella-cover-copy > p {
+  max-width: 52ch;
+  margin: 1.5rem auto 0;
+  color: white;
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  line-height: 1.6;
+  text-wrap: balance;
+  text-shadow: 0 1px 4px #0008;
+}
+
+.cella-cover-copy .cella-button {
+  gap: .85rem;
+  margin-top: clamp(1.75rem, 3.4vw, 3rem);
+  min-height: 48px;
+  padding: .9rem 2rem;
+  color: #17131c;
+  background: white;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.cella-cover-copy .cella-button:hover { background: #e8dbfa; }
+.cella-cover-toggle {
+  position: absolute;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  right: clamp(1.25rem, 2.4vw, 2.5rem);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid #ffffff80;
+  background: rgb(8 6 10 / 60%);
+  color: white;
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+.cella-cover-toggle:hover { background: rgb(8 6 10 / 80%); }
+
 .cella-landing-contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:8%;background:#17131c;border-top:1px solid #403448}.cella-landing-contact>div>h2{font-size:clamp(2.5rem,4.8vw,4.8rem);line-height:1.06;color:#c9a4fa}.cella-landing-contact .cella-section-description{margin:26px 0 24px}.cella-landing-contact .cella-eyebrow{color:#e5d5f9}
 @media(max-width:850px){.cella-landing-contact{grid-template-columns:1fr;gap:45px}}
 .cella-about{display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;border-bottom:1px solid #34323c}.cella-about>div:last-child{max-width:650px}.cella-about p:not(.cella-eyebrow){color:#b8b1c3;font-size:1rem;line-height:1.9;margin-bottom:20px}.cella-about .cella-about-lead{font-size:clamp(1.25rem,2.2vw,1.85rem)!important;line-height:1.55!important;color:#f0ebf6!important;margin-bottom:26px!important}
 @media(max-width:750px){.cella-about{grid-template-columns:1fr;gap:32px}}
-.cella-project-description{font-size:1rem;line-height:1.75;color:#bbb5c5;max-width:590px;margin-top:16px}.cella-project-proof{display:block;font-size:.75rem;line-height:1.7;color:#d3b4fa;margin-top:17px;letter-spacing:.035em}.cella-project-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px}.cella-project-artwork{background:#d8ba9b}.cella-project-artwork>img{inset:0!important;width:64%!important;height:26%!important;top:29%!important;left:18%!important;filter:brightness(0)}.cella-artwork-caption{position:absolute;bottom:23%;left:10%;right:10%;text-align:center;color:#3b2119;font-size:clamp(1.2rem,2.6vw,2.5rem);font-family:var(--font-oswald),sans-serif}.cella-more-work{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;border-top:1px solid #3b3744;padding-top:36px}.cella-more-work h3{font-size:1.9rem;margin-bottom:14px}.cella-more-work p:not(.cella-eyebrow){font-size:1rem;line-height:1.8;color:#bbb5c5;max-width:490px}.cella-more-work .cella-text-link{margin-top:12px}.cella-results{background:#c8a6ef;color:#261634}.cella-results-intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end}.cella-results .cella-eyebrow{color:#4d3260}.cella-results-intro>div>p:not(.cella-eyebrow){font-size:1.05rem;line-height:1.8;max-width:490px}.cella-results-intro .cella-results-caption{font-size:.75rem!important;line-height:1.8;margin-top:24px;color:#4d3260}.cella-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:50px;padding-top:30px;border-top:1px solid #6e458855}.cella-metrics>div{display:flex;flex-direction:column-reverse;gap:12px}.cella-metrics dt{font-size:.875rem}.cella-metrics dd{font-family:var(--font-oswald),sans-serif;font-size:clamp(3.5rem,6.5vw,6.5rem);line-height:1.15;letter-spacing:-.04em}.cella-portfolio-intro{color:#bbb5c5;font-size:1.1rem;line-height:1.8;max-width:680px;margin-bottom:50px}.cella-project-info p{font-size:.75rem}.cella-cover-location{font-size:.75rem}
-@media(max-width:650px){.cella-more-work,.cella-results-intro{grid-template-columns:1fr;gap:30px}.cella-metrics{gap:16px;grid-template-columns:1fr 1fr}.cella-metrics>div:first-child{grid-column:1/-1}.cella-metrics dd{font-size:3.7rem}.cella-cover-location{font-size:.75rem;letter-spacing:.03em}}
+.cella-project-description{font-size:1rem;line-height:1.75;color:#bbb5c5;max-width:590px;margin-top:16px}.cella-project-proof{display:block;font-size:.75rem;line-height:1.7;color:#d3b4fa;margin-top:17px;letter-spacing:.035em}.cella-project-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:10px}.cella-project-artwork{background:#d8ba9b}.cella-project-artwork>img{inset:0!important;width:64%!important;height:26%!important;top:29%!important;left:18%!important;filter:brightness(0)}.cella-artwork-caption{position:absolute;bottom:23%;left:10%;right:10%;text-align:center;color:#3b2119;font-size:clamp(1.2rem,2.6vw,2.5rem);font-family:var(--font-oswald),sans-serif}.cella-more-work{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px;border-top:1px solid #3b3744;padding-top:36px}.cella-more-work h3{font-size:1.9rem;margin-bottom:14px}.cella-more-work p:not(.cella-eyebrow){font-size:1rem;line-height:1.8;color:#bbb5c5;max-width:490px}.cella-more-work .cella-text-link{margin-top:12px}.cella-results{background:#c8a6ef;color:#261634}.cella-results-intro{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end}.cella-results .cella-eyebrow{color:#4d3260}.cella-results-intro>div>p:not(.cella-eyebrow){font-size:1.05rem;line-height:1.8;max-width:490px}.cella-results-intro .cella-results-caption{font-size:.75rem!important;line-height:1.8;margin-top:24px;color:#4d3260}.cella-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:50px;padding-top:30px;border-top:1px solid #6e458855}.cella-metrics>div{display:flex;flex-direction:column-reverse;gap:12px}.cella-metrics dt{font-size:.875rem}.cella-metrics dd{font-family:var(--font-oswald),sans-serif;font-size:clamp(3.5rem,6.5vw,6.5rem);line-height:1.15;letter-spacing:-.04em}.cella-portfolio-intro{color:#bbb5c5;font-size:1.1rem;line-height:1.8;max-width:680px;margin-bottom:50px}.cella-project-info p{font-size:.75rem}
+@media(max-width:650px){.cella-more-work,.cella-results-intro{grid-template-columns:1fr;gap:30px}.cella-metrics{gap:16px;grid-template-columns:1fr 1fr}.cella-metrics>div:first-child{grid-column:1/-1}.cella-metrics dd{font-size:3.7rem}}
 
 .cella-artwork-logo{position:absolute;left:15%;right:15%;top:30%;display:flex;align-items:center;justify-content:center}.cella-artwork-logo img{width:100%;height:auto;filter:brightness(0)}
 
 /* CELLA editorial refinements: shared across the public pages. */
 ::selection { background: #c2a7f9; color: #0a0a0f; }
 .cella-page-hero { position: relative; isolation: isolate; background-image: radial-gradient(ellipse at 90% 0%, #7336f229, transparent 58%); }
-.cella-cover-copy { text-align: left; width: 100%; max-width: 1440px; }
-.cella-cover-copy h1 { font-size: clamp(4.5rem, 9.7vw, 10rem); max-width: 1050px; line-height: .98; }
-.cella-cover-copy h1 span { color: #c2a7f9; }
-.cella-cover-copy > p:not(.cella-eyebrow) { margin: 30px 0 0; max-width: 540px; }
-.cella-cover-copy .cella-actions { justify-content: flex-start; }
-.cella-cover-copy .cella-button { background: #c2a7f9; }
-.cella-cover-shade { background: linear-gradient(90deg,#09070fd9 0%,#09070f9c 52%,#09070f4d 100%),linear-gradient(0deg,#0a0a0f,transparent 40%); }
-.cella-status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; background: #c2a7f9; border-radius: 50%; vertical-align: middle; }
 .cella-section-heading h2, .cella-page-hero h1 { text-wrap: balance; }
 .cella-section-description { max-width: 440px; }
 .cella-service { padding-block: 38px; }
@@ -893,8 +974,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 .cella-footer a:hover { color: #c2a7f9; }
 .cella-footer-bottom { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 42px; border-top: 1px solid #34323c; padding-top: 25px; }
 @media(max-width:800px) {
-  .cella-cover-copy h1 { font-size: clamp(3.65rem,12.6vw,6.5rem); }
-  .cella-cover-copy > .cella-eyebrow { max-width: 300px; font-size: .65rem; line-height: 1.9; }
   .cella-process-grid { grid-template-columns: 1fr; gap: 28px; }
   .cella-process-grid li { display: grid; grid-template-columns: 35px 1fr; gap: 12px 20px; }
   .cella-process-grid h3 { margin: 0; }

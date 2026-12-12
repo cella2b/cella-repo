@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Footer } from "@/components/footer"
 import { SiteHeader } from "@/components/site-header"
 import { CoverVideo } from "@/components/cover-video"
@@ -28,21 +28,18 @@ const brands = [
 export default function Home() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader overFilm />
       <main id="main-content" tabIndex={-1} className="cella-home">
         <section className="cella-cover-hero" aria-labelledby="hero-heading">
           <CoverVideo />
-          <div className="cella-cover-shade" />
+          <div className="cella-cover-shade" aria-hidden="true" />
           <div className="cella-cover-copy">
-            <p className="cella-eyebrow"><span className="cella-status-dot" aria-hidden="true" /> Sydney content creator · Food / Travel / Experiences</p>
-            <h1 id="hero-heading">GOOD PLACES.<br /><span>GREAT STORIES.</span></h1>
-            <p>Social-first content with a sense of place.<br />For businesses with something worth sharing.</p>
-            <div className="cella-actions">
-              <Link href="#contact" className="cella-button">Let’s work together <ArrowUpRight size={19} /></Link>
-              <Link href="#work" className="cella-text-link">Explore the work <ArrowDown size={17} /></Link>
-            </div>
+            <h1 id="hero-heading">CONTENT THAT BOOKS</h1>
+            <p>Social-first content and strategy for hospitality, travel and lifestyle brands.</p>
+            <Link href="/contact" className="cella-button">
+              Start a project <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
-          <div className="cella-cover-location">CELLA / MARCELLA BAVA <span>BASED IN SYDNEY · CREATING NEAR & FAR</span></div>
         </section>
 
         <section className="cella-brand-strip" aria-label="Selected brands CELLA has worked with">

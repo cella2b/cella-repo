@@ -37,8 +37,8 @@ The per-instance attempt limiter is a modest abuse brake, not a distributed secu
 - The enquiry form prepares a mailto draft. It does **not** send mail or persist leads. Copy-to-clipboard is the fallback.
 - Vercel Web Analytics remains the only analytics integration. It excludes partner-kit routes and strips query strings. Fixed-name CTA events contain no form data; an enquiry draft is not a completed submission.
 - Instagram embeds load only after a visitor chooses to load them.
-- The cover video is a local, muted H.264 MP4. Mobile, reduced-motion and data-saving visitors get a photo until they choose playback. Playback pauses when hidden/offscreen.
-- Text-encoded source chunks in `assets/cover-video/` are decoded and checksum-verified by the build command. Only the MP4 is publicly served; the chunks are not imported into browser code.
+- The homepage loops the original cover film inline on desktop and mobile. Reduced-motion and data-saving visitors see a still from the film and can choose playback. Playback pauses when hidden or offscreen.
+- The build assembles and verifies the local MP4s from `assets/original-video/` and `assets/cover-video/`. Only the finished films are publicly served.
 - Montserrat body type references the Canva brand guidelines; Oswald retains the established editorial display style.
 
 ## Release checks

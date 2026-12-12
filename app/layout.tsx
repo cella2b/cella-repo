@@ -14,7 +14,7 @@ const oswald = Oswald({
   display: "swap",
 })
 
-const montserrat = Montserrat({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" })
+const montserrat = Montserrat({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600", "900"], display: "swap" })
 
 export const viewport: Viewport = { themeColor: "#0a0a0f", colorScheme: "dark" }
 
