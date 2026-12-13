@@ -4,13 +4,14 @@ import Link from "next/link"
 import { Menu, X } from "lucide-react"
 import { useEffect, useState, useRef } from "react"
 
-const links = [
+const sectionLinks = [
   { href: "/portfolio", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/#about", label: "About" },
 ]
 
 export function SiteHeader({ overFilm = false }: { overFilm?: boolean }) {
+  const links = overFilm ? sectionLinks : [{ href: "/", label: "Home" }, ...sectionLinks]
   const [open, setOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
 
@@ -25,11 +26,7 @@ export function SiteHeader({ overFilm = false }: { overFilm?: boolean }) {
   return (
     <header className={overFilm ? "cella-film-header absolute inset-x-0 top-0 z-50" : "fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#101014]/95 backdrop-blur-xl"}>
       <a className="cella-skip-link" href="#main-content">Skip to content</a>
-      <nav className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5" aria-label="Main navigation">
-        <Link href="/" className={overFilm ? "cella-film-wordmark" : "cella-wordmark text-3xl font-semibold tracking-[-0.03em] text-foreground"} aria-label="CELLA home">
-          CELLA
-        </Link>
-
+      <nav className="mx-auto flex max-w-[1440px] items-center justify-end px-6 py-5" aria-label="Main navigation">
         <div className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <Link

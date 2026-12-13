@@ -44,10 +44,10 @@ export function ProjectCaseStudy({
     <main id="main-content" tabIndex={-1} className="min-h-screen bg-background text-foreground">
       <BreadcrumbData items={[{ name: "Work", path: "/portfolio" }, { name: title, path: activePath }]} />
       <a className="cella-skip-link" href="#project-story">Skip to project</a>
-      <nav aria-label="Project navigation" className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 p-6 backdrop-blur-lg md:p-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <Link href="/" className="cella-wordmark text-xl font-bold tracking-[0.2em] text-foreground md:text-2xl" aria-label="CELLA home">
-            CELLA
+      <nav aria-label="Project navigation" className="fixed inset-x-0 top-0 z-50 border-b border-border h-20 bg-background/80 px-6 backdrop-blur-lg md:h-24 md:px-8">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between">
+          <Link href="/" className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground">
+            Home
           </Link>
           <Link
             href="/portfolio"
