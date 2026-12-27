@@ -4,7 +4,13 @@ import { readFileSync } from "node:fs"
 
 const origin = process.argv[2] || "http://localhost:3000"
 const access = process.argv[3] ? JSON.parse(readFileSync(process.argv[3], "utf8")) : null
-const routes = ["/", "/services", "/services/content-creation", "/services/social-strategy", "/services/coaching", "/portfolio", "/contact", "/projects/kings-cross", "/projects/barangaroo", "/projects/google-gemini-paddys", "/projects/doordash-opentable", "/projects/prince-shiomi", "/projects/milford-sound"]
+const routes = ["/", "/services", "/services/content-creation", "/services/social-strategy", "/services/coaching", "/contact"]
+const retiredWork = ["/portfolio", "/projects/kings-cross", "/projects/barangaroo", "/projects/google-gemini-paddys", "/projects/doordash-opentable", "/projects/prince-shiomi", "/projects/milford-sound"]
+for (const path of retiredWork) {
+  const response = await fetch(origin + path, { redirect: "manual" })
+  assert.equal(response.status, 308, path)
+  assert.equal(new URL(response.headers.get("location"), origin).pathname, "/", path)
+}
 const titles = new Set()
 const publicHtml = []
 for (const path of routes) {
@@ -13,6 +19,13 @@ for (const path of routes) {
   const html = await response.text()
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${path}: one H1`)
   assert.match(html, /rel="canonical"/)
+  assert.doesNotMatch(html, /href="\/(?:portfolio|projects\/)/)
+  if (path === "/") {
+    assert.match(html, /cella-signature/)
+    assert.match(html, /For businesses that take socials seriously\./)
+    assert.match(html, /id="about"/)
+    assert.match(html, /id="services"/)
+  }
   assert.doesNotMatch(html, /content="noindex/)
   assert.match(html, /application\/ld\+json/)
   assert.doesNotMatch(html, /(?:href|src)="[^"\s]*partner-kit/)
@@ -22,7 +35,7 @@ for (const path of routes) {
   console.log(`PASS public ${path}`)
 }
 const sitemap = await (await fetch(origin + "/sitemap.xml")).text()
-assert.doesNotMatch(sitemap, /partner-kit|ai-guidance/)
+assert.doesNotMatch(sitemap, /partner-kit|ai-guidance|portfolio|projects\//)
 for (const id of ["1", "2", "3", "content", "cella-2026", "p-7f3a9c", "p-c4e8b2"]) {
   const response = await fetch(`${origin}/partner-kit/${id}`)
   assert.equal(response.status, 200)

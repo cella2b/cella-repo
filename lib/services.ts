@@ -3,17 +3,17 @@
 export const services = [
   {
     number: "01", title: "Content creation", enquiry: "Content Creation",
-    description: "Short-form video and photography for your business to share. From a single story to a ready-to-post content library.",
+    description: "I shoot and edit Reels, TikToks and photos for your socials.",
     href: "/services/content-creation", cta: "Explore content",
   },
   {
     number: "02", title: "Social strategy & management", enquiry: "Social Strategy & Management",
-    description: "A clear direction for your channels, with content planning and ongoing social management shaped around your business.",
+    description: "I plan what to post, write the captions and manage your accounts.",
     href: "/services/social-strategy", cta: "Explore social",
   },
   {
     number: "03", title: "Coaching & mentoring", enquiry: "Coaching & Mentoring",
-    description: "Practical, one-to-one guidance for creators and founders. Clearer positioning, stronger pitches and a plan you can use.",
+    description: "I work one-on-one with creators and business owners on content, pricing and pitching.",
     href: "/services/coaching", cta: "Explore coaching",
   },
 ] as const

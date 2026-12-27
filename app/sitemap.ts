@@ -9,14 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/content-creation",
     "/services/social-strategy",
     "/services/coaching",
-    "/portfolio",
     "/contact",
-    "/projects/kings-cross",
-    "/projects/google-gemini-paddys",
-    "/projects/barangaroo",
-    "/projects/doordash-opentable",
-    "/projects/prince-shiomi",
-    "/projects/milford-sound",
   ]
 
   return routes.map((route) => ({

@@ -3,16 +3,15 @@ import Image from "next/image"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Footer } from "@/components/footer"
 import { SiteHeader } from "@/components/site-header"
+import { CellaSignature } from "@/components/cella-signature"
+import { CoverIntro } from "@/components/cover-intro"
 import { CoverVideo } from "@/components/cover-video"
-import { EnquiryForm } from "@/components/enquiry-form"
-import { FeaturedWork, MoreWork, CampaignResults } from "@/components/featured-work"
-import { createPageMetadata } from "@/lib/seo"
+import { createPageMetadata, SITE_DESCRIPTION } from "@/lib/seo"
 import { services } from "@/lib/services"
-import { WorkingTogether } from "@/components/working-together"
 
 export const metadata = createPageMetadata({
   title: "CELLA | Sydney Content Creator & Brand Partnerships",
-  description: "Food, travel and experiences, brought to life by Marcella. Sydney content creation and brand partnerships for hospitality, travel and lifestyle businesses.",
+  description: SITE_DESCRIPTION,
   path: "/",
 })
 
@@ -30,60 +29,69 @@ export default function Home() {
     <>
       <SiteHeader overFilm />
       <main id="main-content" tabIndex={-1} className="cella-home">
-        <section className="cella-cover-hero" aria-labelledby="hero-heading">
+        <CoverIntro>
           <CoverVideo />
           <div className="cella-cover-shade" aria-hidden="true" />
+          <CellaSignature />
           <div className="cella-cover-copy">
             <h1 id="hero-heading">CONTENT THAT BOOKS</h1>
-            <p>Social-first content and strategy for hospitality, travel and lifestyle brands.</p>
+            <p>For businesses that take socials seriously.</p>
             <Link href="/contact" className="cella-button">
               Start a project <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
-        </section>
-
-        <section className="cella-brand-strip" aria-label="Selected brands CELLA has worked with">
-          <p className="cella-eyebrow">Selected collaborations</p>
-          <div>{brands.map(brand => <Image key={brand.alt} src={brand.src} alt={brand.alt} width={150} height={52} sizes="(max-width: 600px) 25vw, 150px" className="cella-brand-logo" />)}</div>
-        </section>
-
-        <section id="work" className="cella-section" aria-labelledby="work-heading">
-          <div className="cella-section-heading"><div><p className="cella-eyebrow">A few stories I’ve helped tell</p><h2 id="work-heading">SELECTED WORK<span className="cella-accent">.</span></h2></div><Link href="/portfolio" className="cella-text-link">View the portfolio <ArrowUpRight size={18} /></Link></div>
-          <FeaturedWork />
-          <MoreWork />
-        </section>
-
-        <CampaignResults />
-
-        <section id="services" className="cella-section cella-services" aria-labelledby="services-heading">
-          <div className="cella-section-heading"><div><p className="cella-eyebrow">Made for your business</p><h2 id="services-heading">YOUR STORY.<br />LET’S SHARE IT.</h2></div><p className="cella-section-description">Content created around your business, your audience and the experience you want to share.</p></div>
-          <div className="cella-service-list">
-            {services.map(service => <Link key={service.href} href={service.href} className="cella-service"><span>{service.number}</span><div><h3>{service.title}</h3><p>{service.description}</p></div><ArrowUpRight aria-hidden="true" /></Link>)}
-          </div>
-          <div className="cella-partnership-note"><p>Want to reach the <strong>@cella.channel</strong> community?</p><Link href="/services/content-creation#partnerships" className="cella-text-link">Explore creator partnerships <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
-          <Link href="/services" className="cella-text-link cella-services-link">Explore all services <ArrowUpRight size={18} /></Link>
-        </section>
+        </CoverIntro>
 
         <section id="about" className="cella-section cella-about" aria-labelledby="about-heading">
-          <div><p className="cella-eyebrow">The person behind the lens</p><h2 id="about-heading">HEY, I’M<br /><span className="cella-accent">MARCELLA.</span></h2></div>
-          <div><p className="cella-about-lead">A Sydney creator with a curiosity for good food, memorable stays and places worth discovering.</p><p>I’m the person behind @cella.channel. I work with businesses to turn real experiences into considered, engaging social content, from a neighbourhood restaurant to an international travel experience.</p><p>Every business has its own story. I take the time to understand yours, then tailor the content to the people you want to reach.</p><a href="https://www.instagram.com/cella.channel/" target="_blank" rel="noopener noreferrer" className="cella-text-link">Meet me on Instagram <ArrowUpRight size={17} aria-hidden="true" /></a></div>
-        </section>
-
-        <WorkingTogether />
-
-        <section className="cella-section cella-testimonials" aria-labelledby="testimonials-heading">
-          <p className="cella-eyebrow" id="testimonials-heading">Words from the people behind the brands</p>
-          <div className="cella-quote-grid">
-            <figure><blockquote>“Really enjoyed working with you… Videos are my favourite so far. Super authentic and warm.”</blockquote><figcaption>Justin <span>Kings Cross</span></figcaption></figure>
-            <figure><blockquote>“Thank you again for the amazing content… it was fantastic!”</blockquote><figcaption>Vanessa <span>City of Parramatta</span></figcaption></figure>
+          <div>
+            <p className="cella-eyebrow">About me</p>
+            <h2 id="about-heading">HEY, I’M<br /><span className="cella-accent">MARCELLA.</span></h2>
+          </div>
+          <div>
+            <p className="cella-about-lead">I’m a Sydney content creator and the face behind @cella.channel.</p>
+            <p>I share where to eat, where to stay and what’s worth booking. I also make videos for the businesses behind those places.</p>
+            <a href="https://www.instagram.com/cella.channel/" target="_blank" rel="noopener noreferrer" className="cella-text-link">
+              Find me on Instagram <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           </div>
         </section>
 
-        <section id="contact" className="cella-section cella-landing-contact" aria-labelledby="contact-heading">
-          <div><p className="cella-eyebrow">Let’s work together</p><h2 id="contact-heading">HAVE SOMETHING<br />WORTH SHARING?</h2><p className="cella-section-description">Tell me about your business, your goals and what you have in mind. Let’s make content that feels like you.</p><a href="mailto:info@heycella.com" className="cella-text-link">info@heycella.com <ArrowUpRight size={18} /></a></div>
-          <EnquiryForm />
+        <section id="services" className="cella-section cella-services" aria-labelledby="services-heading">
+          <div className="cella-section-heading">
+            <h2 id="services-heading">WHAT I DO<span className="cella-accent">.</span></h2>
+            <Link href="/services" className="cella-text-link">All services <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </div>
+          <div className="cella-service-list">
+            {services.map(service => (
+              <Link key={service.href} href={service.href} className="cella-service">
+                <span>{service.number}</span>
+                <div><h3>{service.title}</h3><p>{service.description}</p></div>
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+          <Link href="/services/content-creation#partnerships" className="cella-text-link cella-services-link">
+            Partner with @cella.channel <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
         </section>
 
+        <section className="cella-brand-strip" aria-label="Selected collaborations">
+          <p className="cella-eyebrow">Brands I’ve worked with</p>
+          <div>
+            {brands.map(brand => (
+              <Image key={brand.alt} src={brand.src} alt={brand.alt} width={150} height={52} sizes="(max-width: 600px) 25vw, 150px" className="cella-brand-logo" />
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="cella-contact-banner" aria-labelledby="contact-heading">
+          <div className="cella-section">
+            <h2 id="contact-heading">LET’S TALK.</h2>
+            <Link href="/contact" className="cella-button cella-button-light">
+              Start a project <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

@@ -5,9 +5,8 @@ import { Menu, X } from "lucide-react"
 import { useEffect, useState, useRef } from "react"
 
 const sectionLinks = [
-  { href: "/portfolio", label: "Work" },
-  { href: "/services", label: "Services" },
-  { href: "/#about", label: "About" },
+  { href: "/#about", label: "About me" },
+  { href: "/#services", label: "What I do" },
 ]
 
 export function SiteHeader({ overFilm = false }: { overFilm?: boolean }) {

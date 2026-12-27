@@ -846,14 +846,20 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 
 .cella-cover-hero {
   position: relative;
+  background: #101014;
+  color: white;
+}
+
+.cella-cover-stage {
+  position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 2rem;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: clamp(4.5rem, 12vh, 7rem) 1.25rem;
-  color: white;
-  background: #101014;
+  padding: clamp(5rem, 12vh, 7rem) 1.25rem;
 }
 
 .cella-cover-media,
@@ -866,7 +872,89 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 .cella-cover-media { z-index: -2; overflow: hidden; }
 .cella-cover-shade {
   z-index: -1;
-  background: linear-gradient(180deg, rgb(9 7 15 / 55%), rgb(9 7 15 / 49%) 35%, rgb(9 7 15 / 54%) 70%, rgb(9 7 15 / 38%));
+  background: linear-gradient(180deg, rgb(9 7 15 / 60%), rgb(9 7 15 / 30%) 34%, rgb(9 7 15 / 32%) 68%, rgb(9 7 15 / 48%));
+}
+
+.cella-cover-shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(9 7 15 / 38%);
+}
+
+.cella-signature {
+  width: min(52vw, 18rem);
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+.cella-cover-next { display: none; }
+
+/* Keep the first row after the film inside even the narrowest phone viewport. */
+.cella-home .cella-brand-logo { min-width: 0; max-width: 100%; }
+@media (max-width: 800px) {
+  .cella-home .cella-brand-strip > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Keep the complete signature and copy in normal flow for static viewing. */
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .cella-cover-hero::after { content: ""; display: block; height: 88vh; height: 88svh; }
+  .cella-cover-stage {
+    position: sticky;
+    top: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .cella-cover-shade::after { opacity: var(--shade, 0); }
+  .cella-signature {
+    grid-area: 1 / 1;
+    width: min(100%, 45vw, 86vh, 43rem);
+    opacity: var(--signature, 1);
+  }
+  .cella-signature > g > path {
+    stroke-dasharray: 1 2;
+    animation-name: cella-write;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+  }
+  .cella-signature > g > path:first-child { animation-timing-function: cubic-bezier(.39, 0, .68, 1); }
+  .cella-signature > g > path:last-child { animation-timing-function: cubic-bezier(.25, .4, .42, 1); }
+  .cella-cover-copy {
+    grid-area: 1 / 1;
+    opacity: var(--headline, 0);
+    pointer-events: none;
+  }
+  .cella-cover-stage[data-introduced] .cella-cover-copy { pointer-events: auto; }
+  .cella-cover-next {
+    position: absolute;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    opacity: var(--signature, 1);
+    color: white;
+    filter: drop-shadow(0 1px 3px #0006);
+    cursor: pointer;
+  }
+  .cella-cover-stage[data-introduced] .cella-cover-next { visibility: hidden; }
+  .cella-cover-copy:focus-within { pointer-events: auto; }
+  /* Tab and assistive navigation can reach the enquiry without scrolling. */
+  .cella-cover-stage:has(.cella-cover-copy :focus-visible) .cella-signature,
+  .cella-cover-stage:has(.cella-cover-copy :focus-visible) .cella-cover-next { visibility: hidden; }
+  .cella-cover-stage:has(.cella-cover-copy :focus-visible) .cella-cover-shade::after,
+  .cella-cover-copy:has(:focus-visible) { opacity: 1; }
+  @media (max-aspect-ratio: 1/1) {
+    .cella-signature { width: min(76vw, 34rem); }
+  }
+}
+
+@keyframes cella-write {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  2% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
 }
 
 .cella-cover-copy { text-align: center; }
@@ -900,29 +988,34 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 }
 
 .cella-cover-copy .cella-button:hover { background: #e8dbfa; }
+
 .cella-cover-toggle {
   position: absolute;
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   right: clamp(1.25rem, 2.4vw, 2.5rem);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .55rem;
+  display: inline-grid;
+  place-items: center;
   min-height: 44px;
-  padding: .65rem 1rem;
-  border: 1px solid #ffffff80;
-  background: rgb(8 6 10 / 60%);
   color: white;
-  font-size: .75rem;
   cursor: pointer;
+  z-index: 1;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 1px 3px #0007);
+  border-radius: 50%;
 }
+.cella-cover-toggle svg { width: 18px; height: 18px; fill: currentColor; }
+.cella-cover-toggle span { display: none; }
+.cella-cover-toggle:hover { background: rgb(8 6 10 / 30%); }
 
-.cella-cover-toggle:hover { background: rgb(8 6 10 / 80%); }
-
-@media (max-height: 420px) and (orientation: landscape) {
+@media (max-height: 480px) and (orientation: landscape) {
   .cella-film-header nav { padding-block: .75rem; }
+  .cella-cover-stage { padding-block: 4.25rem; }
   .cella-cover-copy > p { margin-top: .75rem; }
   .cella-cover-copy .cella-button { margin-top: 1.25rem; }
+  .cella-cover-toggle, .cella-cover-next { bottom: max(.5rem, env(safe-area-inset-bottom)); }
 }
 
 .cella-landing-contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:8%;background:#17131c;border-top:1px solid #403448}.cella-landing-contact>div>h2{font-size:clamp(2.5rem,4.8vw,4.8rem);line-height:1.06;color:#c9a4fa}.cella-landing-contact .cella-section-description{margin:26px 0 24px}.cella-landing-contact .cella-eyebrow{color:#e5d5f9}

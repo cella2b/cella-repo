@@ -5,6 +5,13 @@ const nextConfig = {
     // All current Image sources are local. Do not allow arbitrary remote hosts.
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    // The work index and case studies are retired. Honour existing links.
+    return [
+      { source: "/portfolio", destination: "/", permanent: true },
+      { source: "/projects/:path*", destination: "/", permanent: true },
+    ]
+  },
   async headers() {
     return [
       {
