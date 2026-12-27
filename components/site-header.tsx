@@ -6,6 +6,7 @@ import { useEffect, useState, useRef } from "react"
 
 const sectionLinks = [
   { href: "/#about", label: "About me" },
+  { href: "/#work", label: "My work" },
   { href: "/#services", label: "What I do" },
 ]
 

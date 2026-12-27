@@ -1067,3 +1067,141 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
   .cella-process-grid p { grid-column: 2; max-width: none; }
   .cella-faq { grid-template-columns: 1fr; gap: 35px; }
 }
+
+/* Home — keep the introduction and the brand credits on one continuous page. */
+html:has(.cella-cover-hero) { scroll-padding-top: 0; }
+.cella-home { --paper: #f8f5ef; --ink: #171416; --gutter: max(4.5vw, (100vw - 1548px)/2); }
+.cella-home .cella-brand-strip {
+  background: var(--paper);
+  border: 0;
+  padding: clamp(30px, 3vw, 48px) var(--gutter) 0;
+}
+.cella-home .cella-brand-strip > p { color: #554e4b; margin-bottom: 22px; }
+.cella-home .cella-brand-strip > div {
+  padding: 0 0 clamp(30px, 3vw, 48px);
+  border-bottom: 1px solid #25211e38;
+}
+.creator-intro { background: var(--paper); color: var(--ink); }
+.creator-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr);
+  align-items: center;
+  gap: 9%;
+  max-width: 1330px;
+  padding-block: clamp(48px, 6vw, 90px);
+}
+.creator-photo { position: relative; isolation: isolate; overflow: hidden; background: #d2c6b8; }
+.creator-photo img { width: 100%; height: auto; }
+.creator-photo svg {
+  position: absolute; bottom: 5%; right: 6%; width: 42%; color: #fff;
+  transform: rotate(-7deg); filter: drop-shadow(0 2px 12px #20121344);
+}
+.creator-bio h2 { font-size: clamp(2.8rem, 5.6vw, 5.3rem); line-height: 1.12; }
+.creator-bio p { max-width: 55ch; line-height: 1.7; color: #46403c; font-size: clamp(1rem, 1.2vw, 1.12rem); }
+.creator-bio p:first-of-type {
+  margin: clamp(20px, 2.15vw, 32px) 0 18px;
+  font-size: clamp(1.2rem, 1.95vw, 1.75rem); line-height: 1.48;
+  color: var(--ink); font-weight: 500; letter-spacing: -.026em;
+}
+.creator-links { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 3vw, 56px); margin-top: 22px; }
+.creator-links a { font-size: .9rem; font-weight: 600; border-bottom: 1px solid; }
+.creator-links a:hover { color: #675387; }
+.creator-links a:focus-visible { outline-color: #675387; }
+
+/* A native horizontal strip until the carousel controller is ready. */
+.campaigns { padding: clamp(42px, 4.25vw, 74px) 0 clamp(54px, 5vw, 80px); background: #131213; color: var(--paper); }
+.campaign-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 var(--gutter) clamp(24px, 2.7vw, 42px); max-width: none; }
+.campaign-controls:not([hidden]) { display: flex; gap: 9px; align-items: center; }
+.campaign-controls span { margin-right: 20px; font-size: .8rem; font-variant-numeric: tabular-nums; letter-spacing: .09em; }
+.campaign-controls button {
+  display: grid; place-items: center; width: 46px; height: 46px; background: transparent; color: inherit;
+  border-radius: 50%; border: 1px solid #fff6; cursor: pointer; transition: background-color .18s, color .18s;
+}
+.campaign-controls button:hover, .campaign-controls button:focus-visible { background: var(--paper); color: var(--ink); }
+.campaign-viewport { overflow-x: auto; margin-left: var(--gutter); scroll-snap-type: x mandatory; }
+.campaign-viewport[data-ready="true"] { overflow: hidden; scroll-snap-type: none; }
+.campaign-track { display: flex; touch-action: pan-y pinch-zoom; }
+.campaign-slide {
+  flex: 0 0 clamp(265px, min(23vw, 46svh), 410px);
+  min-width: 0; display: flex; padding-right: clamp(12px, 1.15vw, 22px);
+  scroll-snap-align: start; container-type: inline-size;
+}
+.campaign-card {
+  isolation: isolate; position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  width: 100%; aspect-ratio: 9/15; overflow: hidden; color: #fff; background: #2b2628; user-select: none;
+  padding: 8cqw; -webkit-user-drag: none;
+}
+.campaign-card:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+.campaign-card > img, .campaign-card > video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 36%;
+  z-index: -2; pointer-events: none;
+}
+.campaign-film::before, .campaign-quote::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, transparent 28%, rgb(9 6 6 / 20%) 41%, rgb(9 6 6 / 77%) 67%, rgb(9 6 6 / 94%));
+}
+.campaign-copy h3:not(.sr-only) { font-size: clamp(1.55rem, 10cqw, 2.5rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.15; }
+.campaign-copy p, .campaign-results p { margin-top: 3.5cqw; font-size: clamp(.875rem, 4.85cqw, 1.08rem); line-height: 1.51; text-wrap: pretty; }
+.campaign-copy span {
+  display: inline-flex; gap: .55rem; align-items: center; font-size: clamp(.8rem, 4.25cqw, 1rem);
+  font-weight: 600; padding: .35rem 0; margin: 5cqw 0 0; border-bottom: 1px solid currentColor;
+}
+.campaign-copy svg { transition: transform .2s; }
+.campaign-card:hover .campaign-copy svg { transform: translate(2px,-2px); }
+.campaign-results { background: #d9c8f4; color: #241b2b; justify-content: space-between; }
+.campaign-results h3 img { width: 52cqw; height: auto; filter: brightness(0); }
+.campaign-results p { font-weight: 500; margin: 0; font-size: clamp(1rem, 6cqw, 1.45rem); line-height: 1.38; }
+.campaign-results dl { display: grid; grid-template-columns: 1fr 1fr; gap: 7cqw 0; }
+.campaign-results dl div { display: flex; flex-direction: column-reverse; gap: 2.5cqw; }
+.campaign-results dl div:first-child { grid-column: 1/-1; border-bottom: 1px solid #281c3666; padding-bottom: 7cqw; }
+.campaign-results dd { font: 500 12cqw/1.12 var(--font-oswald), sans-serif; letter-spacing: -.035em; }
+.campaign-results dl div:first-child dd { font-size: 24cqw; }
+.campaign-results dt { font-size: clamp(.81rem, 4.6cqw, 1.04rem); line-height: 1.2; }
+.campaign-results small { font-size: clamp(.65rem, 3.7cqw, .8rem); line-height: 1.45; }
+.campaign-recipe { color: #4b190c; background: #ffcb5f; justify-content: space-between; }
+.recipe-art { display: grid; gap: 13cqw; padding-top: 3cqw; }
+.recipe-art img { width: 65cqw; height: auto; }
+.recipe-art span { color: #a42013; font: 600 23cqw/.98 var(--font-oswald), sans-serif; letter-spacing: -.055em; }
+.campaign-quote { justify-content: space-between; }
+.campaign-quote::before { background: linear-gradient(180deg,#180e14f0, #220b1299 45%, #1a0b10a3 54%, #170b11f2 85%); }
+.campaign-quote > img { object-position: 69% center; }
+.campaign-quote blockquote { font-weight: 500; font-size: clamp(1.2rem, 8.35cqw, 2rem); line-height: 1.28; letter-spacing: -.03em; }
+.campaign-quote figcaption { font-size: clamp(.81rem, 4.3cqw, 1rem); margin-top: 5cqw; }
+.cella-home .cella-services { max-width: none; padding: clamp(44px, 5vw, 78px) var(--gutter); background: #131213; }
+.cella-home .cella-service { padding: 24px 0; }
+.cella-home .cella-service h3 { font-size: clamp(1.6rem, 2.35vw, 2.5rem); margin-bottom: 6px; }
+.cella-home .cella-services .cella-section-heading { margin-bottom: 28px; }
+@media (min-width: 1800px) { .campaign-slide { flex-basis: 24%; } }
+@media (max-width: 1080px) { .campaign-slide { flex-basis: clamp(275px, 33vw, 360px); } }
+@media (max-width: 825px) {
+  .campaign-slide { flex-basis: 44vw; }
+  .creator-inner { gap: 6%; grid-template-columns: .87fr 1.13fr; }
+  .creator-links { gap: 0 14px; }
+  .creator-links a { gap: 7px; font-size: .84rem; }
+}
+@media (max-width: 700px) {
+  .cella-home { --gutter: 5vw; }
+  .creator-inner { grid-template-columns: minmax(0,1fr); gap: 28px; padding-block: 32px 44px; }
+  .creator-photo img { aspect-ratio: 1.13; object-fit: cover; object-position: center 37%; }
+  .creator-photo svg { width: 36%; }
+  .creator-bio h2 { font-size: clamp(2.35rem, 10.6vw, 3.9rem); }
+  .creator-links { margin-top: 15px; column-gap: 22px; }
+  .campaign-slide { flex-basis: min(82vw, 360px); }
+  .campaign-top { flex-wrap: wrap; gap: 8px; }
+  .campaign-top h2 { font-size: clamp(1.9rem, 8.8vw, 3.3rem); }
+  .campaign-controls { gap: 5px; }
+  .campaign-controls button { width: 44px; height: 44px; }
+  .campaign-controls span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cella-home .cella-services .cella-section-heading { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0 12px; margin-bottom: 18px; }
+  .cella-home .cella-services h2 { font-size: clamp(1.9rem, 8.8vw, 3.3rem); }
+  .cella-home .cella-service { grid-template-columns: 1fr auto; gap: 12px; }
+  .cella-home .cella-service > span { display: none; }
+}
+@media (max-width: 360px) {
+  .campaign-slide { flex-basis: 88vw; }
+  .creator-links { column-gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.cella-cover-hero) { scroll-behavior: auto; }
+  .campaigns * { transition: none; }
+}

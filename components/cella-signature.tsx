@@ -48,6 +48,16 @@ const strokes = [
   },
 ]
 
+export function CellaMark() {
+  return (
+    <svg viewBox="0 0 656 288" aria-hidden="true" focusable="false">
+      <g transform="rotate(-3 325 144)" fill="currentColor">
+        {strokes.map(({ ink }, i) => <path key={i} d={ink} />)}
+      </g>
+    </svg>
+  )
+}
+
 export function CellaSignature() {
   return (
     <svg className="cella-signature" viewBox="0 0 656 288" role="img" aria-label="CELLA" focusable="false">

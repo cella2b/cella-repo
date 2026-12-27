@@ -1,16 +1,17 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react"
 import { Footer } from "@/components/footer"
 import { SiteHeader } from "@/components/site-header"
-import { CellaSignature } from "@/components/cella-signature"
+import { CellaMark, CellaSignature } from "@/components/cella-signature"
+import { Campaigns } from "@/components/campaigns"
 import { CoverIntro } from "@/components/cover-intro"
 import { CoverVideo } from "@/components/cover-video"
 import { createPageMetadata, SITE_DESCRIPTION } from "@/lib/seo"
 import { services } from "@/lib/services"
 
 export const metadata = createPageMetadata({
-  title: "CELLA | Sydney Content Creator & Brand Partnerships",
+  title: "Marcella Bava | CELLA · Sydney Content Creator",
   description: SITE_DESCRIPTION,
   path: "/",
 })
@@ -51,19 +52,30 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="cella-section cella-about" aria-labelledby="about-heading">
-          <div>
-            <p className="cella-eyebrow">About me</p>
-            <h2 id="about-heading">HEY, I’M<br /><span className="cella-accent">MARCELLA.</span></h2>
-          </div>
-          <div>
-            <p className="cella-about-lead">I’m a Sydney content creator and the face behind @cella.channel.</p>
-            <p>I share where to eat, where to stay and what’s worth booking. I also make videos for the businesses behind those places.</p>
-            <a href="https://www.instagram.com/cella.channel/" target="_blank" rel="noopener noreferrer" className="cella-text-link">
-              Find me on Instagram <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
+        <section id="about" className="creator-intro" aria-labelledby="about-heading">
+          <div className="cella-section creator-inner">
+            <div className="creator-photo">
+              <Image
+                src="/campaigns/marcella.webp" alt="Marcella Bava filming in Barangaroo, Sydney"
+                width={840} height={1008} sizes="(max-width: 700px) 90vw, (max-width: 1200px) 40vw, 450px"
+              />
+              <CellaMark />
+            </div>
+            <div className="creator-bio">
+              <h2 id="about-heading">HEY, I’M MARCELLA.</h2>
+              <p>I’m the Sydney creator behind CELLA. I make the kind of videos you send to the group chat with “when are we going?”</p>
+              <p>I’ve filmed a seven-part guide to Kings Cross, taken a cruise through Milford Sound and made mango granita for KitchenAid. I plan, shoot and edit each story myself.</p>
+              <div className="creator-links">
+                <a href="#work" className="cella-text-link">See my work <ArrowDown size={17} aria-hidden="true" /></a>
+                <a href="https://www.instagram.com/cella.channel/" target="_blank" rel="noopener noreferrer" className="cella-text-link">
+                  @cella.channel <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
+
+        <Campaigns />
 
         <section id="services" className="cella-section cella-services" aria-labelledby="services-heading">
           <div className="cella-section-heading">

@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 export const SITE_URL = "https://www.heycella.com"
 export const SITE_NAME = "CELLA"
 export const SITE_DESCRIPTION =
-  "I’m Marcella, a Sydney content creator. I make videos and manage social media for businesses that take socials seriously."
+  "I’m Marcella Bava, the Sydney creator behind CELLA. I make food and travel content for businesses that take socials seriously. See my work with Merivale, KitchenAid and Placemaking NSW."
 
 export const DEFAULT_SOCIAL_IMAGE = {
   url: "/share-image",
