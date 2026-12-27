@@ -42,6 +42,15 @@ export default function Home() {
           </div>
         </CoverIntro>
 
+        <section id="brands" className="cella-brand-strip" aria-labelledby="brands-heading">
+          <p id="brands-heading" className="cella-eyebrow">Brands that trust us</p>
+          <div>
+            {brands.map(brand => (
+              <Image key={brand.alt} src={brand.src} alt={brand.alt} width={150} height={52} sizes="(max-width: 600px) 25vw, 150px" className="cella-brand-logo" />
+            ))}
+          </div>
+        </section>
+
         <section id="about" className="cella-section cella-about" aria-labelledby="about-heading">
           <div>
             <p className="cella-eyebrow">About me</p>
@@ -73,15 +82,6 @@ export default function Home() {
           <Link href="/services/content-creation#partnerships" className="cella-text-link cella-services-link">
             Partner with @cella.channel <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
-        </section>
-
-        <section className="cella-brand-strip" aria-label="Selected collaborations">
-          <p className="cella-eyebrow">Brands I’ve worked with</p>
-          <div>
-            {brands.map(brand => (
-              <Image key={brand.alt} src={brand.src} alt={brand.alt} width={150} height={52} sizes="(max-width: 600px) 25vw, 150px" className="cella-brand-logo" />
-            ))}
-          </div>
         </section>
 
         <section id="contact" className="cella-contact-banner" aria-labelledby="contact-heading">
