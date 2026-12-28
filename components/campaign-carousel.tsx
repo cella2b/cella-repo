@@ -1,5 +1,6 @@
 "use client"
 
+import { Title } from "./studio-type"
 import useEmblaCarousel from "embla-carousel-react"
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react"
 import { Children, type ReactNode, useEffect, useRef, useState } from "react"
@@ -30,7 +31,7 @@ function MotionButton({ stopped, toggle, label }: { stopped: boolean; toggle: ()
 
 // The rail uses one copy of each brand. Native scrolling works before hydration.
 export function BrandRail({ children }: { children: ReactNode }) {
-  const [viewport, rail] = useEmblaCarousel({ align: "start", loop: true, duration: 60, dragFree: true })
+  const [viewport, rail] = useEmblaCarousel({ align: "start", loop: true, duration: 50, dragFree: true })
   const { stopped, stop, reduced } = useMotion()
   const [reading, setReading] = useState(false)
 
@@ -42,7 +43,7 @@ export function BrandRail({ children }: { children: ReactNode }) {
       clearInterval(timer)
       if (entry.isIntersecting) timer = window.setInterval(() => {
         if (!document.hidden) rail.scrollNext()
-      }, 2000)
+      }, 2750)
     })
     observer.observe(rail.rootNode())
     rail.on("pointerDown", interrupt)
@@ -52,7 +53,7 @@ export function BrandRail({ children }: { children: ReactNode }) {
   return (
     <section id="brands" aria-labelledby="brands-heading" className="brand-ribbon">
       <div className="brand-heading">
-        <h2 id="brands-heading">Brands that <em>trust us</em></h2>
+        <h2 id="brands-heading" className="studio-title"><Title lead="Brands that" script="trust us" /></h2>
         <div className="reel-controls" hidden={!rail}>
           <MotionButton stopped={stopped} label="brand scroll" toggle={() => stop(!stopped)} />
           <button type="button" aria-label="Previous brand" onClick={() => { stop(true); rail?.scrollPrev(reduced) }}><ArrowLeft size={18} /></button>
@@ -139,7 +140,9 @@ export function CampaignCarousel({ children }: { children: ReactNode }) {
         const film = entry.target as HTMLVideoElement
         if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
           if (!film.hasAttribute("src")) film.src = film.dataset.clip!
-          void film.play().catch(() => {})
+          void film.play().then(() => {
+            if (film.videoWidth) film.toggleAttribute("data-playing", true)
+          }).catch(() => film.removeAttribute("data-playing"))
         } else film.pause()
       }
     }, { threshold: [0, 0.2] })
@@ -167,9 +170,7 @@ export function CampaignCarousel({ children }: { children: ReactNode }) {
       }}
     >
       <div className="campaign-top">
-        <h2 id="campaign-heading" className="brush-heading">My work
-          <svg viewBox="0 0 288 32" aria-hidden="true"><path pathLength="1" d="M6 25Q93 2 274 9Q207 13 148 25" /></svg>
-        </h2>
+        <h2 id="campaign-heading" className="studio-title"><Title lead="My" script="work" /></h2>
         <div className="reel-controls" hidden={!slider}>
           <span aria-live={stopped ? "polite" : "off"} aria-atomic="true">
             {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
@@ -180,7 +181,7 @@ export function CampaignCarousel({ children }: { children: ReactNode }) {
         </div>
       </div>
       <div className="campaign-viewport" data-ready={!!slider} ref={viewport}
-        onPointerMove={event => { if (event.pointerType === "mouse") setHovered(true) }}
+        onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true) }}
         onPointerLeave={() => setHovered(false)}
         onFocus={event => { if (event.target.matches(":focus-visible")) stop(true) }}
       >

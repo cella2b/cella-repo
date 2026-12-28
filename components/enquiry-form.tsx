@@ -55,7 +55,7 @@ export function EnquiryForm() {
   }
 
   return (
-          <section aria-label="Project enquiry" className="border-t border-[#48424f] pt-8">
+          <section aria-label="Project enquiry" className="border-t border-border pt-8">
             <noscript><p className="mb-5 text-sm leading-6">Please email your project details to <a href="mailto:info@heycella.com">info@heycella.com</a>. The enquiry builder needs JavaScript.</p></noscript>
             <form method="post" onSubmit={handleSubmit} className="space-y-6">
               <div className="grid gap-6 sm:grid-cols-2">
@@ -70,14 +70,14 @@ export function EnquiryForm() {
                 <div><label className="cella-field-label" htmlFor="budget">Budget <span>Optional</span></label><input className="cella-field" id="budget" name="budget" placeholder="Your budget and currency" maxLength={100} /></div>
               </div>
               <div><label className="cella-field-label" htmlFor="message">A little about your project</label><textarea className="cella-field min-h-40" id="message" name="message" rows={5} required maxLength={2500} placeholder="What would you like to create? Share your business, the experience and your goals." /></div>
-              {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
-              <div><button type="submit" className="cella-button w-full sm:w-auto">Prepare my enquiry <ArrowUpRight size={19} /></button><p className="mt-4 text-sm leading-6 text-[#aaa2b6]">This opens a draft in your email app. Review and send it there to complete your enquiry.</p></div>
+              {error && <p role="alert" className="text-sm studio-error">{error}</p>}
+              <div><button type="submit" className="cella-button w-full sm:w-auto">Prepare my enquiry <ArrowUpRight size={19} /></button><p className="mt-4 text-sm leading-6 studio-muted">This opens a draft in your email app. Review and send it there to complete your enquiry.</p></div>
             </form>
-            {draft && <div className="mt-8 border border-[#75628c] bg-[#201a28] p-5">
+            {draft && <div className="mt-8 border border-border bg-card p-5">
               <p role="status" className="mb-4 text-sm leading-6">Your draft is ready. If your email app didn’t open, copy the enquiry below and email it to info@heycella.com.</p>
               <div className="mb-4 flex flex-wrap gap-5"><a href={mailto} className="cella-text-link">Open email app <ArrowUpRight size={17} /></a><button type="button" onClick={copyDraft} className="cella-text-link">{copyStatus.startsWith("Enquiry copied") ? <Check size={17} /> : <Copy size={17} />} Copy enquiry</button></div>
               <label htmlFor="enquiry-draft" className="cella-field-label">Your enquiry</label><textarea ref={draftRef} id="enquiry-draft" className="cella-field text-sm" value={draft} readOnly rows={7} />
-              <p aria-live="polite" className="mt-3 text-sm text-[#d2b5fc]">{copyStatus}</p>
+              <p aria-live="polite" className="mt-3 text-sm studio-muted">{copyStatus}</p>
             </div>}
           </section>
   )

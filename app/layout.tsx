@@ -18,7 +18,7 @@ const oswald = Oswald({
 
 const montserrat = Montserrat({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600", "900"], display: "swap" })
 
-export const viewport: Viewport = { themeColor: "#0a0a0f", colorScheme: "dark" }
+export const viewport: Viewport = { themeColor: "#fff9ed", colorScheme: "light dark" }
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

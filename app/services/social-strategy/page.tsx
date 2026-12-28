@@ -5,36 +5,17 @@ export default function SocialStrategyPage() {
     <ServiceDetailPage
       number="02"
       title="Social Strategy & Management"
-      intro="A clear plan for what to say, where to say it and how to keep showing up. Strategy and ongoing social support for your business."
+      intro="I plan your posts, write captions and manage your social accounts. We can build the plan together or I can run it for you."
       deliverables={[
-        {
-          title: "Brand positioning",
-          description: "A sharper definition of what you stand for, how you should be perceived and where you can be meaningfully different.",
-        },
-        {
-          title: "Audience clarity",
-          description: "A grounded view of who you need to reach, what matters to them and what should earn their attention.",
-        },
-        {
-          title: "Platform priorities",
-          description: "A focused channel plan based on where your audience is and what each platform should achieve for the brand.",
-        },
-        {
-          title: "Content direction",
-          description: "Clear pillars, formats, themes and creative guardrails that make day-to-day decisions easier and more consistent.",
-        },
-        {
-          title: "Actionable roadmap",
-          description: "A practical plan for campaigns, publishing and measurement, ordered by what will make the biggest difference first.",
-        },
-        {
-          title: "Ongoing social management",
-          description: "Content and posting across two agreed social platforms, with package options tailored to your publishing needs. Scope, schedule and reporting are confirmed in your quote.",
-        },
+        { title: "Brand positioning", description: "We’ll decide what you want customers to remember about you." },
+        { title: "Audience", description: "I’ll help you identify who you want to reach and what they want to know before they book or buy." },
+        { title: "Channels", description: "We’ll choose where to post based on your audience and what you can keep up with." },
+        { title: "Content direction", description: "Post ideas and recurring formats that sound like your brand." },
+        { title: "Publishing plan", description: "A practical schedule for campaigns, regular posts and reviewing results." },
+        { title: "Ongoing management", description: "Content and posting across two agreed social platforms. We’ll set the schedule and reporting in your quote." },
       ]}
-      approach="The goal is not simply to post more. It is to create a clearer perception of the brand, then turn that positioning into repeatable content decisions."
-      audience="Brands that are active online but not being remembered, or businesses that need a stronger identity before investing in more content."
-      cta="Build a social presence with direction."
+      approach="I’ll look at what your audience responds to and build the next round of posts around it."
+      audience="For business owners who want a clear plan for their socials or someone to take care of posting."
     />
   )
 }

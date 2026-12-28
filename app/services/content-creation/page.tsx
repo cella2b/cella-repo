@@ -5,32 +5,16 @@ export default function ContentCreationPage() {
     <ServiceDetailPage
       number="01"
       title="Content Creation"
-      intro="Short-form videos and photography for hospitality, travel and lifestyle businesses. Created in Sydney and on location, ready for your own channels."
+      intro="I shoot Reels, TikToks and photos for food, travel and lifestyle brands in Sydney and on location. You get the edits ready to post on your own channels."
       deliverables={[
-        {
-          title: "Social-first video",
-          description: "Short-form video shaped for the platform, the audience and the moment, from concept through to final edit.",
-        },
-        {
-          title: "Brand storytelling",
-          description: "Narrative-led content that shows what makes your place, product or experience meaningfully different.",
-        },
-        {
-          title: "Photography",
-          description: "A cohesive visual library for campaigns, websites and social channels, created with real-world use in mind.",
-        },
-        {
-          title: "Campaign content",
-          description: "A connected series of assets designed around one clear idea, rather than a collection of disconnected posts.",
-        },
-        {
-          title: "Content planning",
-          description: "Hooks, formats and distribution are considered before the shoot so every asset has a clear job to do.",
-        },
+        { title: "Short-form video", description: "I plan, film and edit vertical videos for Reels and TikTok." },
+        { title: "Brand stories", description: "I can interview the people behind your business or take viewers through a visit from start to finish." },
+        { title: "Photography", description: "Still images for your social posts, website and campaigns." },
+        { title: "Campaign content", description: "For a series, we’ll work out the angle for each video and how the posts fit together." },
+        { title: "Content planning", description: "We’ll agree on the opening shot, story and format for each channel before I film." },
       ]}
-      approach="Every project starts with your positioning, audience and desired outcome. From there, the creative is shaped to feel native to the platform and unmistakably yours."
-      audience="Hospitality, travel, lifestyle, experience and product brands that need stronger creative, a clearer story or a content library that works harder."
-      cta="Let’s create something people remember."
+      approach="We’ll start with the moment you want people to remember, then plan the shots around it."
+      audience="For venues, destinations and brands that want original content for their own accounts."
     />
   )
 }

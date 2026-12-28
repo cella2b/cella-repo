@@ -12,7 +12,7 @@ export const campaigns: readonly (Scene | Poster)[] = [
   {
     id: "streets", brand: "Placemaking NSW", logo: "nsw-placemaking-logo.png",
     image: "/campaigns/streets.webp", clip: "/campaigns/streets.mp4",
-    story: "Free gelato and a lunch break in Barangaroo. I filmed Spring in the Streets for Instagram, TikTok and the client’s ads.",
+    story: "Free gelato on a lunch break in Barangaroo. I filmed the Reel, TikTok and ad creative.",
     url: "https://www.instagram.com/reel/DO5dyI0kwqZ/",
   },
   {
@@ -23,18 +23,18 @@ export const campaigns: readonly (Scene | Poster)[] = [
   },
   {
     id: "milford", brand: "Pure Milford", image: "/campaigns/milford.webp", clip: "/campaigns/milford.mp4",
-    story: "I took my audience from Queenstown to the waterfalls of Milford Sound on a hosted coach and cruise trip.",
+    story: "From Queenstown to the foot of a waterfall on a hosted Milford Sound cruise.",
     url: "https://www.instagram.com/reel/C_FfYv1qBgr/",
   },
   {
     id: "kitchenaid", brand: "KitchenAid", logo: "kitchenaid-logo.png", tone: "mango",
-    headline: "Mango granita", story: "I made a summer granita with the Pure Power Blender and filmed the recipe for Instagram.",
+    headline: "Mango granita", story: "I made mango granita with the Pure Power Blender and filmed the recipe for Instagram.",
     url: "https://www.instagram.com/reel/DThnydbk8Eg/",
   },
   {
     id: "cross", brand: "Kings Cross Quarter", image: "/images/projects/kings-cross-coca-cola.webp",
     quote: "Videos are my favourite so far. Super authentic and warm.",
-    story: "I filmed, voiced and edited seven neighbourhood videos. Here are my favourite stops from the series.",
+    story: "Seven neighbourhood videos, from the first stop to the voiceover. Here’s the finale.",
     url: "https://www.instagram.com/reel/DRtxtAHExxb/",
   },
   {
@@ -44,32 +44,32 @@ export const campaigns: readonly (Scene | Poster)[] = [
   },
   {
     id: "google", brand: "Google Australia", logo: "google-logo.webp", image: "/images/projects/paddys-markets.jpg",
-    story: "Google invited me to Paddy’s Markets. I used Lens to identify ingredients and Gemini to work out what to cook.",
+    story: "I used Google Lens at Paddy’s Markets to identify ingredients, then asked Gemini what to cook.",
     url: "https://www.instagram.com/reel/DMIJ1koT_Ac/",
   },
   {
     id: "doordash", brand: "DoorDash", tone: "tomato", headline: "Dinner booked",
-    story: "I booked a table at Epicurean in the app and filmed dinner for a Reel, a TikTok and three Stories.",
+    story: "I booked Epicurean in the app and filmed dinner for a Reel, a TikTok and three Stories.",
     url: "https://www.instagram.com/reel/DRTxoe-E--4/",
   },
   {
     id: "aperol", brand: "Aperol", image: "/images/projects/barangaroo-house.jpg",
-    story: "I took my audience down to the Barangaroo waterfront for Golden Hours with Aperol.",
+    story: "I filmed Golden Hours with Aperol on the Barangaroo waterfront.",
     url: "https://www.instagram.com/reel/DQobpZvk9nM/",
   },
   {
     id: "uber", brand: "Uber × Red Cross", tone: "pink", headline: "207.3K", detail: "TikTok views",
-    date: "15 November 2026", story: "I cleared out my wardrobe and showed how to donate clothes through the Uber × Red Cross Clothing Drive.",
+    date: "15 November 2026", story: "I cleared out my wardrobe to show how the Uber × Red Cross Clothing Drive works.",
     url: "https://www.tiktok.com/@cella.channel/video/7694476693469154581",
   },
   {
     id: "paddys", brand: "Paddy’s Markets", logo: "paddys-logo.png", image: "/campaigns/markets.webp", clip: "/campaigns/markets.mp4",
-    story: "I asked eight stallholders across Haymarket and Flemington what keeps them coming back to work.",
+    story: "I asked eight stallholders what keeps them coming back to Haymarket and Flemington.",
     url: "https://www.instagram.com/reel/DgucgWUTyOY/",
   },
   {
     id: "bakery", brand: "Top Impression Bakery", tone: "pistachio", headline: "Freshly baked",
-    story: "I filmed the opening of Top Impression’s sixth Sydney bakery, with a first look at the Green Square pastry counter.",
+    story: "A first look at the Green Square pastry counter when Top Impression opened its sixth Sydney bakery.",
     url: "https://www.instagram.com/reel/Dbp3sAwTSWB/",
   },
 ]

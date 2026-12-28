@@ -47,3 +47,35 @@ test("the public pages include the branded stylesheet with reduced-motion suppor
   const css = read("public/studio-campaigns.css")
   for (const selector of [".campaign-slide", ".service-note", ".brand-mark", ".studio-light", "prefers-reduced-motion: reduce"]) assert.ok(css.includes(selector))
 })
+
+test("the film, work, services and enquiry share a heading treatment and project action", () => {
+  for (const route of ["app/page.tsx","app/services/page.tsx","components/service-detail-page.tsx",
+    "components/campaign-carousel.tsx","components/studio-type.tsx","app/contact/page.tsx"]) {
+    const file = read(route)
+    assert.match(file, /className="studio-title"/)
+    assert.match(file, /<Title lead=/)
+    assert.doesNotMatch(file, /text-purple|brush-heading|#0a0a0f/)
+  }
+  const end = read("components/studio-type.tsx")
+  assert.match(end, /encodeURIComponent\(service\)/)
+  assert.match(end, /Start a project/)
+  assert.match(read("app/page.tsx"), /<Title lead="Content that" script="books"/)
+  assert.ok(existsSync(site("public/images/cover-poster.jpg")))
+  for (const route of ["app/page.tsx","app/services/page.tsx","components/service-detail-page.tsx"]) {
+    assert.ok(read(route).includes("<ClosingShot"))
+  }
+})
+
+test("the brand and video rails respect manual input and the reduced motion setting", () => {
+  const rail = read("components/campaign-carousel.tsx")
+  for (const term of ["prefers-reduced-motion: reduce","saveData","pointerDown","ArrowRight","ArrowLeft",
+    "Next campaign","Previous campaign","Next brand","Previous brand","visibilitychange"]) assert.ok(rail.includes(term))
+  assert.equal((rail.match(/<MotionButton /g) || []).length,2)
+  const css = read("public/studio-campaigns.css")
+  assert.match(css, /scroll-snap-type: x mandatory/)
+  assert.match(css, /prefers-reduced-motion: no-preference/)
+  assert.equal((css.match(/{/g) || []).length,(css.match(/}/g) || []).length)
+  for (const tone of ["lilac","mango","blue","tomato","pink","pistachio"]) {
+    assert.ok(css.includes(".poster-"+tone+" {"))
+  }
+})

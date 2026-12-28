@@ -32,7 +32,7 @@ export function Campaigns() {
             {"image" in item ? (
               <>
                 <Image src={item.image} alt="" fill unoptimized={!!item.clip} sizes="(max-width: 700px) 80vw, 380px" />
-                {item.clip && <video muted playsInline loop preload="none" poster={item.image} data-clip={item.clip} aria-hidden="true" />}
+                {item.clip && <video muted playsInline loop preload="none" width="540" height="960" data-clip={item.clip} aria-hidden="true" />}
                 {item.quote && (
                   <figure>
                     <blockquote>“{item.quote}”</blockquote>

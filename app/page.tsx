@@ -1,10 +1,11 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowDown, ArrowUpRight } from "lucide-react"
 import { Footer } from "@/components/footer"
 import { SiteHeader } from "@/components/site-header"
-import { CellaMark, CellaSignature } from "@/components/cella-signature"
+import { CellaSignature } from "@/components/cella-signature"
 import { BrandShowcase, Campaigns } from "@/components/campaigns"
+import { ClosingShot, ProjectLink, Title } from "@/components/studio-type"
 import { CoverIntro } from "@/components/cover-intro"
 import { CoverVideo } from "@/components/cover-video"
 import { createPageMetadata, SITE_DESCRIPTION } from "@/lib/seo"
@@ -26,29 +27,26 @@ export default function Home() {
           <div className="cella-cover-shade" aria-hidden="true" />
           <CellaSignature />
           <div className="cella-cover-copy">
-            <h1 id="hero-heading">CONTENT THAT BOOKS</h1>
+            <h1 id="hero-heading" className="studio-title"><Title lead="Content that" script="books" /></h1>
             <p>For businesses that take socials seriously.</p>
-            <Link href="/contact" className="cella-button">
-              Start a project <ArrowRight size={17} aria-hidden="true" />
-            </Link>
+            <ProjectLink />
           </div>
         </CoverIntro>
 
         <BrandShowcase />
 
         <section id="about" className="creator-intro" aria-labelledby="about-heading">
-          <div className="cella-section creator-inner">
+          <div className="creator-inner">
             <div className="creator-photo">
               <Image
                 src="/campaigns/marcella.webp" alt="Marcella Bava filming in Barangaroo, Sydney"
                 width={840} height={1008} sizes="(max-width: 700px) 90vw, (max-width: 1200px) 40vw, 450px"
               />
-              <CellaMark />
             </div>
             <div className="creator-bio">
-              <h2 id="about-heading">Hey, I’m <em>Marcella.</em></h2>
-              <p>I’m the Sydney creator behind CELLA. I make the kind of videos you send to the group chat with “when are we going?”</p>
-              <p>I’ve filmed a seven-part guide to Kings Cross, taken a cruise through Milford Sound and made mango granita for KitchenAid. I plan, shoot and edit each story myself.</p>
+              <h2 id="about-heading" className="studio-title"><Title lead="Hey, I’m" script="Marcella" /></h2>
+              <p>I make the videos you send to the group chat with “when are we going?”</p>
+              <p>I’m the Sydney creator behind CELLA. From a seven-part guide to Kings Cross to mango granita for KitchenAid, I plan, shoot and edit every video myself.</p>
               <div className="creator-links">
                 <a href="#work" className="cella-text-link">See my work <ArrowDown size={17} aria-hidden="true" /></a>
                 <a href="https://www.instagram.com/cella.channel/" target="_blank" rel="noopener noreferrer" className="cella-text-link">
@@ -63,7 +61,7 @@ export default function Home() {
 
         <section id="services" className="services-stage" aria-labelledby="services-heading">
           <div className="services-intro">
-            <h2 id="services-heading" className="brush-heading">What I do</h2>
+            <h2 id="services-heading" className="studio-title"><Title lead="What I" script="do" /></h2>
             <Link href="/services" className="cella-text-link">All services <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
           <ServiceCards />
@@ -72,10 +70,7 @@ export default function Home() {
           </Link>
         </section>
 
-        <section id="contact" className="say-hello" aria-labelledby="contact-heading">
-          <h2 id="contact-heading" className="brush-heading">Let’s talk.</h2>
-          <Link href="/contact" className="cella-button">Start a project <ArrowRight size={19} aria-hidden="true" /></Link>
-        </section>
+        <ClosingShot />
       </main>
       <Footer />
     </>

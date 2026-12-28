@@ -5,32 +5,16 @@ export default function CoachingPage() {
     <ServiceDetailPage
       number="03"
       title="Coaching & Mentoring"
-      intro="Practical one-to-one guidance for creators and founders building a stronger brand and content business."
+      intro="I work one-on-one with creators and business owners on what to post, how to price their work and how to pitch it."
       deliverables={[
-        {
-          title: "Positioning",
-          description: "Clarify what you want to be known for and make the way you present yourself match the value of your work.",
-        },
-        {
-          title: "Offers and pricing",
-          description: "Shape services that are easier to understand, price with more confidence and handle commercial conversations clearly.",
-        },
-        {
-          title: "Portfolio and pitching",
-          description: "Strengthen the work you lead with, how you frame it and the way you approach the clients you want to win.",
-        },
-        {
-          title: "Content systems",
-          description: "Build realistic workflows and decision-making habits that make consistent, purposeful content easier to sustain.",
-        },
-        {
-          title: "Focused action plan",
-          description: "Leave with clear priorities, practical next steps and a plan built around your actual stage of business.",
-        },
+        { title: "Positioning", description: "We’ll make it clear what you do and why someone would hire you." },
+        { title: "Offers and pricing", description: "We’ll work through your services, rates and how to talk about them with a client." },
+        { title: "Portfolio and pitches", description: "We’ll choose which examples to lead with and work on a pitch for the brands you’d like to reach." },
+        { title: "Planning and editing", description: "A way to plan, shoot and edit content that fits around the rest of your week." },
+        { title: "Next steps", description: "You’ll leave with a short list of things to work on first." },
       ]}
-      approach="Sessions are direct, tailored and grounded in your real situation. This is clear thinking, practical problem solving and specific next steps, not generic motivation."
-      audience="New creators who need a strong foundation, experienced creatives who have hit a plateau, and founders who want clearer positioning and commercial confidence."
-      cta="Turn uncertainty into a clear next move."
+      approach="Bring your current portfolio, a pitch you’re stuck on or a question about pricing. We’ll work through it together."
+      audience="For creators and founders putting together their first offer or rethinking how they sell their work."
     />
   )
 }
