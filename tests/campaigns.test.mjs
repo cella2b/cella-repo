@@ -41,3 +41,9 @@ test("each of the 18 brand marks resolves and all local assets are present", () 
   for (const [, path] of data.matchAll(/(?:image|clip): "(\/[^"]+)"/g)) assert.ok(existsSync(site("public"+path)), path)
   for (const [, path] of data.matchAll(/logo: "([^"]+)"/g)) assert.ok(existsSync(site("public/images/brands/"+path)), path)
 })
+
+test("the public pages include the branded stylesheet with reduced-motion support", () => {
+  assert.ok(read("app/layout.tsx").includes('href="/studio-campaigns.css"'))
+  const css = read("public/studio-campaigns.css")
+  for (const selector of [".campaign-slide", ".service-note", ".brand-mark", ".studio-light", "prefers-reduced-motion: reduce"]) assert.ok(css.includes(selector))
+})

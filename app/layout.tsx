@@ -62,6 +62,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-AU">
+      <head><link rel="stylesheet" href="/studio-campaigns.css" precedence="studio" /></head>
       <body className={`${oswald.variable} ${montserrat.variable} ${handwriting.variable}`}>
         <SiteStructuredData />
         {children}
