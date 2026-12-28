@@ -28,9 +28,14 @@ body .studio-title, body .cella-cover-copy h1.studio-title, body .cella-section 
   text-transform: uppercase; letter-spacing: -.045em; text-wrap: balance; margin: 0;
 }
 .studio-title em {
-  display: inline-block; font: 400 1.18em/1.02 var(--script); letter-spacing: -.053em;
+  position: relative; display: inline-block; margin-left: .05em; font: 400 1.18em/1.02 var(--script); letter-spacing: -.053em;
   transform: rotate(-5deg); text-transform: none; white-space: nowrap; padding-right: .06em;
 }
+.signature-line {
+  position: absolute; width: 96%; height: .2em; bottom: -.16em; left: 1%; overflow: visible;
+  fill: none; stroke: currentColor; stroke-width: 2.4px; stroke-linecap: round; stroke-linejoin: round;
+}
+.brand-heading .signature-line { display: none; }
 .cella-home .cella-button, .studio-light .cella-button, .inner-nav .nav-talk,
 body .cella-cover-copy .cella-button, body #site-mobile-menu a:last-child {
   display: inline-flex; align-items: center; justify-content: center; gap: 1.4rem;
@@ -55,9 +60,10 @@ body:has(.cella-cover-hero, .studio-light) #site-mobile-menu { padding-inline: v
 body #site-mobile-menu a:last-child { width: 100%; }
 body :is(.cella-cover-stage,.closing-shot,.cella-film-header nav) :focus-visible { outline-color: white !important; }
 body .cella-cover-copy h1.studio-title, body .closing-shot .studio-title { --lead: clamp(3.1rem,min(9vw,13vh),9.5rem); color: white; }
-.cella-cover-copy .studio-title em { display: block; font-size: 1.36em; margin: -.05em auto 0; }
-body .cella-cover-copy > p { max-width: 34ch; margin-top: 2rem; text-wrap: balance; }
+.cella-cover-copy .studio-title em { display: block; width: fit-content; font-size: 1.36em; margin: -.02em auto 0; }
+body .cella-cover-copy > p { max-width: 34ch; margin-top: clamp(2rem, 5vh, 4rem); text-wrap: balance; }
 body .cella-cover-copy .cella-button, .cella-home .closing-shot .cella-button { background: var(--paper); color: var(--cherry); margin-top: 1.8rem; }
+.cella-home .closing-shot .cella-button { margin-top: clamp(2.3rem,5vh,4rem); }
 body .cella-cover-copy .cella-button:hover, .cella-home .closing-shot .cella-button:hover { background: white; color: var(--ink); }
 .closing-shot {
   display: grid; justify-items: center; align-content: center; min-height: 52svh; text-align:center;
@@ -259,7 +265,7 @@ body:has(.cella-cover-hero,.studio-light) .cella-footer-bottom { border-color: v
   body .cella-cover-copy > p { max-width: 26ch; font-size: 1rem; }
   .closing-shot { min-height: 46svh; background-position: 54% center; }
   .brand-ribbon { padding: 18px 0; }
-  .brand-heading { --lead: clamp(1.33rem,5.75vw,2rem); }
+  .brand-heading { --lead: clamp(1.1rem,calc((89vw - 154px) / 9.2),2rem); }
   .brand-viewport { margin-top: 6px; padding: 0; }
   .brand-mark { height: 58px; flex-basis: 146px; padding-inline: 19px; }
   .brand-mark img { height: 40px; }
@@ -291,24 +297,26 @@ body:has(.cella-cover-hero,.studio-light) .cella-footer-bottom { border-color: v
 @media (max-width:370px) {
   .campaign-slide { flex-basis: 87vw; }
   .creator-links { column-gap: 12px; }
-  .brand-heading { --lead: 5.35vw; gap: 4px; }
+  .creator-links a { font-size: .8rem; }
+  .brand-heading { --lead: 5.05vw; gap: 4px; }
   .brand-heading .reel-controls:not([hidden]) { gap: 0; }
 }
 @media (max-height:480px) and (orientation: landscape) {
   .cella-cover-stage { padding-block: 3.7rem; }
   body .cella-cover-copy h1.studio-title { --lead: 10vh; }
-  .cella-cover-copy .studio-title em { display: inline-block; }
+  .cella-cover-copy .studio-title em { display: inline-block; margin-inline: .05em; }
   body .cella-cover-copy > p, body .cella-cover-copy .cella-button { margin-top: .85rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .campaign-film:hover > :is(img,video) { transform: scale(1.04); }
   @supports (animation-timeline: view()) {
-    @keyframes sign-name { from { clip-path: inset(-40% 105% -40% -10%); } to { clip-path: inset(-40% -10% -40% -10%); } }
     @keyframes roll-in { from { translate: min(9vw,126px) 0; } to { translate: 0 0; } }
     @keyframes draw-note { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-    .creator-bio em, .campaign-top em, .services-intro em, .closing-shot em {
-      animation: sign-name linear both; animation-timeline: view(); animation-range: entry 0% cover 27%;
+    .studio-title { view-timeline-name: --heading; }
+    .studio-title .signature-line path {
+      stroke-dasharray: 1; animation: draw-note linear both; animation-timeline: --heading; animation-range: entry 0% cover 23%;
     }
+    .cella-cover-copy .signature-line path { animation: none; stroke-dashoffset: calc(1 - var(--headline, 1)); }
     .campaign-viewport { animation: roll-in linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
     .campaign-viewport:focus-within { animation: none; }
     .service-note { view-timeline-name: --note; }
