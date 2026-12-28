@@ -44,8 +44,8 @@ test("private data is server-only and never embedded in client source", () => {
 })
 
 test("public catalogue is shared and retired offering stays retired", () => {
-  assert.match(read("app/page.tsx"), /@\/lib\/services/)
-  assert.match(read("app/services/page.tsx"), /@\/lib\/services/)
+  for (const route of ["app/page.tsx", "app/services/page.tsx"]) assert.ok(read(route).includes("<ServiceCards />"))
+  assert.ok(read("components/service-cards.tsx").includes("@/lib/services"))
   assert.match(read("components/enquiry-form.tsx"), /@\/lib\/services/)
   assert.match(read("app/services/ai-guidance/page.tsx"), /permanentRedirect\("\/services"\)/)
 })

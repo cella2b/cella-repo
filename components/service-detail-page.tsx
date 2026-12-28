@@ -27,7 +27,7 @@ export function ServiceDetailPage({
 }: ServiceDetailPageProps) {
   const service = services.find(item => item.number === number)!
   return (
-    <main id="main-content" tabIndex={-1} className="cella-home min-h-screen">
+    <main id="main-content" tabIndex={-1} className="cella-home studio-light min-h-screen">
       <ServiceData title={title} description={intro} path={service.href} />
       <SiteHeader />
 
@@ -42,7 +42,7 @@ export function ServiceDetailPage({
           </Link>
           <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
             <div>
-              <p className="mb-5 text-xs uppercase tracking-[0.3em] text-purple-300">Service {number}</p>
+              <p className="mb-5 text-xs uppercase tracking-[0.3em] text-inherit">Service {number}</p>
               <h1 className="max-w-5xl text-5xl font-bold uppercase leading-[0.9] tracking-[-0.04em] sm:text-7xl lg:text-8xl">
                 {title}
               </h1>
@@ -92,10 +92,10 @@ export function ServiceDetailPage({
 
       <ServiceQuestions />
 
-      <section className="bg-[#c2a7f9] px-6 py-20 text-[#0a0a0f] md:py-28">
+      <section className="studio-cta px-6 py-20 md:py-28">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 md:flex-row md:items-end">
           <div>
-            <p className="mb-5 text-xs uppercase tracking-[0.3em] text-background/60">Start a project</p>
+            <p className="mb-5 text-xs uppercase tracking-[0.3em] text-inherit">Start a project</p>
             <h2 className="max-w-4xl text-4xl font-bold uppercase leading-[0.95] tracking-tight md:text-6xl">{cta}</h2>
           </div>
           <Link

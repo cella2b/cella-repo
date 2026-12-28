@@ -24,7 +24,7 @@ export function SiteHeader({ overFilm = false }: { overFilm?: boolean }) {
   }, [open])
 
   return (
-    <header className={overFilm ? "cella-film-header absolute inset-x-0 top-0 z-50" : "fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#101014]/95 backdrop-blur-xl"}>
+    <header className={overFilm ? "cella-film-header absolute inset-x-0 top-0 z-50" : "inner-nav fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl"}>
       <a className="cella-skip-link" href="#main-content">Skip to content</a>
       <nav className="mx-auto flex max-w-[1440px] items-center justify-end px-6 py-5" aria-label="Main navigation">
         <div className="hidden items-center gap-8 md:flex">
@@ -32,14 +32,14 @@ export function SiteHeader({ overFilm = false }: { overFilm?: boolean }) {
             <Link
               key={link.href}
               href={link.href}
-              className={`inline-flex min-h-11 items-center text-sm transition-colors hover:text-white ${overFilm ? "text-white hover:underline" : "text-[#c9c4d1]"}`}
+              className={`inline-flex min-h-11 items-center text-sm transition-colors hover:underline ${overFilm ? "text-white hover:underline" : "text-inherit"}`}
             >
               {link.label}
             </Link>
           ))}
           <Link
             href="/contact"
-            className={overFilm ? "inline-flex min-h-11 items-center text-sm text-white hover:underline" : "border border-[#c8a5ff] bg-[#c8a5ff] px-6 py-3 text-sm font-semibold text-[#181121] transition-colors hover:bg-[#dcc6ff]"}
+            className={overFilm ? "inline-flex min-h-11 items-center text-sm text-white hover:underline" : "nav-talk px-6 py-3 text-sm font-semibold"}
           >
             Let’s talk
           </Link>

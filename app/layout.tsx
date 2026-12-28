@@ -1,11 +1,13 @@
 import type React from "react"
 import { Suspense } from "react"
 import type { Metadata, Viewport } from "next"
-import { Oswald, Montserrat } from "next/font/google"
+import { Oswald, Montserrat, Leckerli_One } from "next/font/google"
 import { SiteAnalytics } from "@/components/site-analytics"
 import { SiteStructuredData } from "@/components/site-structured-data"
 import { DEFAULT_SOCIAL_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo"
 import "./globals.css"
+
+const handwriting = Leckerli_One({ variable: "--font-brush", subsets: ["latin"], weight: "400", display: "swap" })
 
 const oswald = Oswald({
   variable: "--font-oswald",
@@ -60,7 +62,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-AU">
-      <body className={`${oswald.variable} ${montserrat.variable}`}>
+      <body className={`${oswald.variable} ${montserrat.variable} ${handwriting.variable}`}>
         <SiteStructuredData />
         {children}
         <Suspense fallback={null}>

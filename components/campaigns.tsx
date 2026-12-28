@@ -1,97 +1,74 @@
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
-import { CampaignCarousel } from "./campaign-carousel"
+import { campaigns, credits } from "@/lib/campaigns"
+import { BrandRail, CampaignCarousel } from "./campaign-carousel"
 
-type ReelProps = {
-  brand: string
-  url: string
-  story: string
-  image?: string
-  clip?: string
-}
-
-function Reel({ brand, url, story, image, clip }: ReelProps) {
+export function BrandShowcase() {
   return (
-    <a href={url} target="_blank" rel="noopener noreferrer"
-       className={image ? "campaign-card campaign-film" : "campaign-card campaign-recipe"}>
-      {image ? (
-        <>
-          <Image src={image} alt="" fill unoptimized={!!clip} sizes="(max-width: 700px) 80vw, 350px" />
-          {clip && (
-            <video muted playsInline loop preload="none" poster={image} data-clip={clip} aria-hidden="true" />
-          )}
-        </>
-      ) : (
-        <div className="recipe-art" aria-hidden="true">
-          <Image src="/images/brands/kitchenaid-logo.png" width={200} height={48} alt="" />
-          <span>MANGO<br />GRANITA</span>
-        </div>
-      )}
-      <div className="campaign-copy">
-        <h3 className={image ? undefined : "sr-only"}>{brand}</h3>
-        <p>{story}</p>
-        <span>Watch on Instagram <ArrowUpRight aria-hidden="true" size={16} /></span>
-      </div>
-    </a>
+    <BrandRail>
+      {credits.map(({ id, brand, logo, url }) => {
+        const mark = logo
+          ? <Image src={"/images/brands/" + logo} alt={brand} width={155} height={60} sizes="155px" draggable={false} />
+          : <span>{brand}</span>
+        return url ? (
+          <a key={id} className={"brand-mark mark-" + id} href={url} target="_blank" rel="noopener noreferrer"
+            aria-label={"Watch my video for " + brand} draggable={false}>{mark}</a>
+        ) : <span key={id} className={"brand-mark mark-" + id}>{mark}</span>
+      })}
+    </BrandRail>
   )
 }
 
-// Link directly to published posts. No account embeds, tracking scripts or old project pages.
 export function Campaigns() {
   return (
     <CampaignCarousel>
-      <Reel
-        brand="Placemaking NSW"
-        image="/campaigns/streets.webp"
-        clip="/campaigns/streets.mp4"
-        story="Spring in the Streets at Barangaroo. I filmed the festival for Instagram, TikTok and the client’s ads."
-        url="https://www.instagram.com/reel/DO5dyI0kwqZ/"
-      />
-      <div className="campaign-card campaign-results">
-        <h3><Image src="/images/brands/merivale-logo.png" width={152} height={68} alt="Merivale" /></h3>
-        <p>Good Luck Restaurant Lounge’s 2-for-1 crab offer</p>
-        <dl>
-          <div><dt>Instagram accounts reached</dt><dd>13,903</dd></div>
-          <div><dt>Shares</dt><dd>330</dd></div>
-          <div><dt>Saves</dt><dd>181</dd></div>
-        </dl>
-        <small>Instagram Insights · December 2024</small>
-      </div>
-      <Reel
-        brand="Pure Milford"
-        image="/campaigns/milford.webp"
-        clip="/campaigns/milford.mp4"
-        story="I filmed the trip from Queenstown to Milford Sound for a hosted coach and cruise partnership."
-        url="https://www.instagram.com/reel/C_FfYv1qBgr/"
-      />
-      <Reel
-        brand="KitchenAid"
-        story="I turned fresh mangoes into granita for a recipe Reel featuring the Pure Power Blender."
-        url="https://www.instagram.com/reel/DThnydbk8Eg/"
-      />
-      <div className="campaign-card campaign-quote">
-        <Image src="/images/projects/kings-cross-coca-cola.webp" alt="" fill sizes="(max-width: 700px) 80vw, 350px" />
-        <figure>
-          <blockquote>“Videos are my favourite so far. Super authentic and warm.”</blockquote>
-          <figcaption>Justin, Kings Cross</figcaption>
-        </figure>
-        <div className="campaign-copy">
-          <h3>Kings Cross Quarter</h3>
-          <p>I filmed, voiced and edited seven videos, from brunch on Roslyn Street to a night out on Kellett Street.</p>
-        </div>
-      </div>
-      <Reel
-        brand="Google Australia"
-        image="/images/projects/paddys-markets.jpg"
-        story="Google invited me to Paddy’s Markets to try Lens and Gemini for ingredient spotting and recipe ideas."
-        url="https://www.instagram.com/reel/DMIJ1koT_Ac/"
-      />
-      <Reel
-        brand="Aperol"
-        image="/images/projects/barangaroo-house.jpg"
-        story="I took my audience to Barangaroo for Golden Hours with Aperol."
-        url="https://www.instagram.com/reel/DQobpZvk9nM/"
-      />
+      {campaigns.map(item => {
+        const platform = item.url.startsWith("https://www.tiktok.com/") ? "TikTok" : "Instagram"
+        return (
+          <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer" draggable={false}
+            aria-label={`Watch ${item.brand} on ${platform}`} aria-describedby={`story-${item.id}`}
+            className={"campaign-card post-" + item.id + ("image" in item
+              ? " campaign-film" : " campaign-poster poster-" + item.tone)}>
+            {"image" in item ? (
+              <>
+                <Image src={item.image} alt="" fill unoptimized={!!item.clip} sizes="(max-width: 700px) 80vw, 380px" />
+                {item.clip && <video muted playsInline loop preload="none" poster={item.image} data-clip={item.clip} aria-hidden="true" />}
+                {item.quote && (
+                  <figure>
+                    <blockquote>“{item.quote}”</blockquote>
+                    <figcaption>Justin, Kings Cross</figcaption>
+                  </figure>
+                )}
+                <div className="campaign-copy" id={`story-${item.id}`}>
+                  <h3>{item.brand}</h3>
+                  <p>{item.story}</p>
+                </div>
+              </>
+            ) : (
+              <>
+                <h3>{item.logo ? <Image src={"/images/brands/" + item.logo} alt={item.brand} width={210} height={70} /> : item.brand}</h3>
+                <div id={`story-${item.id}`} className="poster-body">
+                  {item.id === "merivale" && <p>{item.story}</p>}
+                  {item.detail ? (
+                    <>
+                      <strong className="poster-figure">{item.headline}</strong>
+                      <span>{item.detail}</span>
+                      {item.id === "merivale" && (
+                        <div className="share-counts"><span><b>330</b> shares</span><span><b>181</b> saves</span></div>
+                      )}
+                    </>
+                  ) : (
+                    <strong className="poster-title">{item.headline.split(" ")[0]} <em>{item.headline.split(" ")[1]}</em></strong>
+                  )}
+                  {item.id !== "merivale" && <p>{item.story}</p>}
+                  {item.date && <small>{item.date}</small>}
+                </div>
+              </>
+            )}
+            <span className="post-open">Watch on {platform} <ArrowUpRight size={18} aria-hidden="true" /></span>
+          </a>
+        )
+      })}
     </CampaignCarousel>
   )
 }

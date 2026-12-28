@@ -4,50 +4,119 @@ import useEmblaCarousel from "embla-carousel-react"
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react"
 import { Children, type ReactNode, useEffect, useRef, useState } from "react"
 
+function useMotion() {
+  const [stopped, stop] = useState(true)
+  const [reduced, reduce] = useState(true)
+  useEffect(() => {
+    const query = matchMedia("(prefers-reduced-motion: reduce)")
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    const update = () => {
+      reduce(query.matches)
+      stop(query.matches || !!connection?.saveData)
+    }
+    update()
+    query.addEventListener("change", update)
+    return () => query.removeEventListener("change", update)
+  }, [])
+  return { stopped, stop, reduced }
+}
+
+function MotionButton({ stopped, toggle, label }: { stopped: boolean; toggle: () => void; label: string }) {
+  const Icon = stopped ? Play : Pause
+  return <button type="button" onClick={toggle} aria-label={`${stopped ? "Play" : "Pause"} ${label}`}>
+    <Icon size={16} fill="currentColor" aria-hidden="true" />
+  </button>
+}
+
+// The rail uses one copy of each brand. Native scrolling works before hydration.
+export function BrandRail({ children }: { children: ReactNode }) {
+  const [viewport, rail] = useEmblaCarousel({ align: "start", loop: true, duration: 60, dragFree: true })
+  const { stopped, stop, reduced } = useMotion()
+  const [reading, setReading] = useState(false)
+
+  useEffect(() => {
+    if (!rail || stopped || reading) return
+    let timer: number | undefined
+    const interrupt = () => stop(true)
+    const observer = new IntersectionObserver(([entry]) => {
+      clearInterval(timer)
+      if (entry.isIntersecting) timer = window.setInterval(() => {
+        if (!document.hidden) rail.scrollNext()
+      }, 2000)
+    })
+    observer.observe(rail.rootNode())
+    rail.on("pointerDown", interrupt)
+    return () => { observer.disconnect(); clearInterval(timer); rail.off("pointerDown", interrupt) }
+  }, [rail, reading, stopped, stop])
+
+  return (
+    <section id="brands" aria-labelledby="brands-heading" className="brand-ribbon">
+      <div className="brand-heading">
+        <h2 id="brands-heading">Brands that <em>trust us</em></h2>
+        <div className="reel-controls" hidden={!rail}>
+          <MotionButton stopped={stopped} label="brand scroll" toggle={() => stop(!stopped)} />
+          <button type="button" aria-label="Previous brand" onClick={() => { stop(true); rail?.scrollPrev(reduced) }}><ArrowLeft size={18} /></button>
+          <button type="button" aria-label="Next brand" onClick={() => { stop(true); rail?.scrollNext(reduced) }}><ArrowRight size={18} /></button>
+        </div>
+      </div>
+      <div className="brand-viewport" data-ready={!!rail} ref={viewport}
+        onPointerEnter={event => { if (event.pointerType === "mouse") setReading(true) }}
+        onPointerLeave={() => setReading(false)} onFocus={() => stop(true)}>
+        <div className="brand-track">{children}</div>
+      </div>
+    </section>
+  )
+}
+
 export function CampaignCarousel({ children }: { children: ReactNode }) {
-  const [viewport, slider] = useEmblaCarousel({ align: "start", loop: true, duration: 42 })
+  const [viewport, slider] = useEmblaCarousel({ align: "start", loop: true, duration: 38 })
   const root = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
   const [visible, setVisible] = useState(false)
-  const [paused, setPaused] = useState(true)
   const [hovered, setHovered] = useState(false)
-  const [reduced, setReduced] = useState(true)
+  const { stopped, stop, reduced } = useMotion()
   const count = Children.count(children)
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    const sync = () => {
-      setReduced(preference.matches)
-      setPaused(preference.matches || !!connection?.saveData)
-    }
-    sync()
-    preference.addEventListener("change", sync)
-    return () => preference.removeEventListener("change", sync)
-  }, [])
 
   useEffect(() => {
     if (!slider) return
     const change = () => setActive(slider.selectedScrollSnap())
-    const stop = () => setPaused(true)
-    const resize = () => { slider.rootNode().scrollLeft = 0; change() }
-    resize()
-    slider.on("select", change).on("pointerDown", stop).on("reInit", resize)
-    return () => {
-      slider.off("select", change).off("pointerDown", stop).off("reInit", resize)
+    const interrupt = () => stop(true)
+    const node = slider.rootNode()
+    const resize = () => { node.scrollLeft = 0; change() }
+    // Horizontal trackpad gestures page through the work. Vertical scroll is never trapped.
+    let total = 0
+    let last = 0
+    let locked = false
+    function wheel(event: WheelEvent) {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
+      if (event.cancelable) event.preventDefault()
+      if (event.timeStamp - last > 140) { total = 0; locked = false }
+      last = event.timeStamp
+      total += event.deltaX
+      if (locked || Math.abs(total) < 25) return
+      interrupt()
+      if (total > 0) slider?.scrollNext(reduced)
+      else slider?.scrollPrev(reduced)
+      locked = true
     }
-  }, [slider])
+    resize()
+    node.addEventListener("wheel", wheel, { passive: false })
+    slider.on("select", change).on("pointerDown", interrupt).on("reInit", resize)
+    return () => {
+      node.removeEventListener("wheel", wheel)
+      slider.off("select", change).off("pointerDown", interrupt).off("reInit", resize)
+    }
+  }, [slider, stop, reduced])
 
-  // Both the timer and the films stop when the strip leaves the page or tab.
   useEffect(() => {
     const node = root.current
     if (!node) return
-    let inView = false
-    const sync = () => setVisible(inView && !document.hidden)
+    let onScreen = false
+    const sync = () => setVisible(onScreen && !document.hidden)
     const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= 0.2
+      onScreen = entry.isIntersecting && entry.intersectionRatio >= 0.18
       sync()
-    }, { threshold: [0, 0.2] })
+    }, { threshold: [0, 0.18] })
     observer.observe(node)
     document.addEventListener("visibilitychange", sync)
     return () => {
@@ -57,32 +126,31 @@ export function CampaignCarousel({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    if (!slider || paused || hovered || !visible) return
+    if (!slider || stopped || hovered || !visible) return
     const timer = window.setInterval(() => slider.scrollNext(), 4700)
     return () => window.clearInterval(timer)
-  }, [slider, paused, hovered, visible])
+  }, [slider, stopped, hovered, visible])
 
   useEffect(() => {
-    if (!slider || !visible || paused) return
+    if (!slider || !visible || stopped) return
     const films = slider.rootNode().querySelectorAll<HTMLVideoElement>("video[data-clip]")
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const film = entry.target as HTMLVideoElement
         if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
           if (!film.hasAttribute("src")) film.src = film.dataset.clip!
-          void film.play().catch(() => {}) // Poster remains visible if autoplay is unavailable.
+          void film.play().catch(() => {})
         } else film.pause()
       }
     }, { threshold: [0, 0.2] })
     films.forEach(film => observer.observe(film))
     return () => { observer.disconnect(); films.forEach(film => film.pause()) }
-  }, [slider, visible, paused])
+  }, [slider, visible, stopped])
 
   function move(direction: number) {
-    if (!slider) return
-    setPaused(true)
-    if (direction > 0) slider.scrollNext(reduced)
-    else slider.scrollPrev(reduced)
+    stop(true)
+    if (direction > 0) slider?.scrollNext(reduced)
+    else slider?.scrollPrev(reduced)
   }
 
   return (
@@ -95,19 +163,18 @@ export function CampaignCarousel({ children }: { children: ReactNode }) {
         }
       }}
       onFocus={event => {
-        if (event.target.matches(":focus-visible") && !event.currentTarget.contains(event.relatedTarget)) setPaused(true)
+        if (event.target.matches(":focus-visible") && !event.currentTarget.contains(event.relatedTarget)) stop(true)
       }}
     >
-      <div className="campaign-top cella-section">
-        <h2 id="campaign-heading">MY WORK<span className="cella-accent">.</span></h2>
-        <div className="campaign-controls" hidden={!slider}>
-          <span aria-live={paused ? "polite" : "off"} aria-atomic="true">
+      <div className="campaign-top">
+        <h2 id="campaign-heading" className="brush-heading">My work
+          <svg viewBox="0 0 288 32" aria-hidden="true"><path pathLength="1" d="M6 25Q93 2 274 9Q207 13 148 25" /></svg>
+        </h2>
+        <div className="reel-controls" hidden={!slider}>
+          <span aria-live={stopped ? "polite" : "off"} aria-atomic="true">
             {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </span>
-          <button type="button" onClick={() => setPaused(value => !value)}
-            aria-label={paused ? "Play campaign carousel and films" : "Pause campaign carousel and films"}>
-            {paused ? <Play size={16} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
-          </button>
+          <MotionButton stopped={stopped} label="campaign carousel and films" toggle={() => stop(!stopped)} />
           <button type="button" onClick={() => move(-1)} aria-label="Previous campaign"><ArrowLeft size={21} /></button>
           <button type="button" onClick={() => move(1)} aria-label="Next campaign"><ArrowRight size={21} /></button>
         </div>
@@ -115,7 +182,7 @@ export function CampaignCarousel({ children }: { children: ReactNode }) {
       <div className="campaign-viewport" data-ready={!!slider} ref={viewport}
         onPointerMove={event => { if (event.pointerType === "mouse") setHovered(true) }}
         onPointerLeave={() => setHovered(false)}
-        onFocus={event => { if (event.target.matches(":focus-visible")) setPaused(true) }}
+        onFocus={event => { if (event.target.matches(":focus-visible")) stop(true) }}
       >
         <div className="campaign-track">
           {Children.map(children, (child, index) => (
