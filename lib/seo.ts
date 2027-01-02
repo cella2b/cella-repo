@@ -7,7 +7,7 @@ export const SITE_DESCRIPTION =
 
 export const DEFAULT_SOCIAL_IMAGE = {
   url: "/share-image",
-  alt: "CELLA. Content that books. For businesses that take socials seriously.",
+  alt: "Cella. Marcella Bava, Sydney food and travel creator.",
   width: 1200,
   height: 630,
 }

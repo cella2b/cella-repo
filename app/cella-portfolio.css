@@ -1,0 +1,367 @@
+html:has(#cella-studio){background:#0d0d0c;scroll-behavior:smooth;scroll-padding-top:0}
+#cella-studio{overflow-wrap:break-word}
+#cella-studio :is(button,summary,a){cursor:pointer}
+#cella-studio :focus-visible{outline:2px solid #ff6b21;outline-offset:4px}
+#cella-studio .cl-signature img,#cella-studio .cl-film{max-width:none}
+#cella-studio .cl-film{height:100%;width:100%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){html:has(#cella-studio){scroll-behavior:auto}}
+@font-face{font-family:CellaTall;src:url(/cella/v5/strong.woff) format('woff');font-style:normal;font-weight:700;font-display:swap}
+#cella-studio{--ink:#0d0d0c;--cream:#faf4e7;--orange:#ff6b21;--mango:#ff9237;--rust:#c44205;--line:#c9c1b1;--edge:7.4%;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--tall:CellaTall,"Arial Narrow",sans-serif;--tilt:-4deg;position:relative;isolation:isolate;container-type:inline-size;width:100%;overflow:clip;text-align:left;background:var(--cream);color:var(--ink);color-scheme:light;font:400 14px/1.4 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+#cella-studio *{box-sizing:border-box}
+#cella-studio [hidden]{display:none!important}
+#cella-studio :is(p,h1,h2,h3,figure,figcaption){margin:0;padding:0;color:inherit;letter-spacing:normal;font:inherit}
+#cella-studio :is(button,a){color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#cella-studio button{border:0;background:none;border-radius:0;margin:0;padding:0;appearance:none;font:inherit;box-shadow:none}
+#cella-studio img{user-select:none;display:block;-webkit-user-drag:none}
+#cella-studio :is(i,svg)[data-lucide]{display:block;flex:none;width:1.19em;height:1.19em;stroke-width:2}
+#cella-studio .cl-ink{display:block;padding:0;width:max-content;font-size:5.7cqw;line-height:1;transform-origin:50% 50%;transform:rotate(var(--tilt))}
+#cella-studio .cl-ink img{display:block;max-width:none;height:1em;width:auto;font-size:inherit;pointer-events:none}
+#cella-studio .cl-print{display:block;font:700 5.8cqw/1.025 var(--tall);letter-spacing:-.04em;text-transform:uppercase;transform:scaleX(.93);transform-origin:left center;margin-left:-.038em;white-space:nowrap}
+#cella-studio .cl-dot{color:var(--orange)}
+#cella-studio .cl-pill{display:inline-flex;align-items:center;justify-content:center;gap:.72em;min-height:clamp(40px,5.1cqw,57px);padding:0 1.52em;background:var(--orange);color:var(--ink);border-radius:100px;font:600 clamp(13px,1.68cqw,18px)/1 var(--sans);letter-spacing:-.023em;white-space:nowrap;transition:transform .22s,background .22s}
+#cella-studio .cl-round{flex:none;width:clamp(42px,4.9cqw,55px);aspect-ratio:1;border-radius:50%;display:inline-grid;place-items:center;color:var(--cream);border:1px solid #fff9e999;font-size:clamp(15px,1.9cqw,21px);transition:background .22s,color .22s,border-color .22s}
+#cella-studio .cl-hero{isolation:isolate;position:relative;overflow:hidden;background:var(--ink);color:var(--cream);padding:2.85cqw 5.4% 3.3cqw;display:flex;flex-direction:column;justify-content:space-between;min-height:max(348px,56.25cqw)}
+#cella-studio .cl-film,#cella-studio .cl-veil{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none}
+#cella-studio .cl-film{z-index:0;max-width:none;display:block}
+#cella-studio .cl-veil{z-index:1;background:linear-gradient(180deg,rgba(10,8,6,.54),rgba(10,8,6,.2) 24%,rgba(10,8,6,.2) 69%,rgba(10,8,6,.54))}
+#cella-studio .cl-nav{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:5}
+#cella-studio .cl-signature{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(var(--tilt));width:59%;aspect-ratio:2.5;z-index:2;pointer-events:none;filter:drop-shadow(0 .4cqw 1.4cqw #190b042b)}
+#cella-studio .cl-signature img{width:100%;height:auto}
+#cella-studio .cl-nav nav{display:flex;align-items:center;gap:3.05cqw;font:500 clamp(12px,1.53cqw,17px)/1.3 var(--sans);letter-spacing:-.015em}
+#cella-studio .cl-nav nav :is(a,button){display:flex;align-items:center;min-height:44px;white-space:nowrap;gap:.34em;text-shadow:0 1px 8px #0009;transition:color .18s}
+#cella-studio .cl-info[aria-expanded=true] .cl-info-text{text-decoration:underline;text-underline-offset:.3em}
+#cella-studio .cl-nav .cl-pill{justify-self:end;min-height:clamp(36px,4.14cqw,50px);padding-inline:1.34em;font-size:clamp(12px,1.39cqw,16px);gap:.58em}
+#cella-studio .cl-actions{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#cella-studio .cl-actions>*{pointer-events:auto}
+#cella-studio .cl-jump{display:inline-flex;align-items:center;gap:.78em;min-height:44px;font:500 clamp(14px,1.74cqw,21px)/1 var(--sans);letter-spacing:-.02em;text-shadow:0 1px 5px #1007008c}
+#cella-studio .cl-jump{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.32em;text-decoration-color:var(--orange)}
+#cella-studio .cl-control{background:#09090750;color:var(--cream);border:1px solid #fff9e978;backdrop-filter:blur(8px);border-radius:99px;min-height:clamp(38px,4.32cqw,50px);padding:0 1.12em;display:flex;align-items:center;gap:.75em;font:500 clamp(12px,1.37cqw,16px)/1 var(--sans);font-variant-numeric:tabular-nums;transition:background .22s,color .22s}
+#cella-studio .cl-control [data-lucide]{width:1em;height:1em;fill:currentColor;stroke-width:1.5}
+#cella-studio .cl-control .cl-start{padding-left:.12em}
+#cella-studio .cl-control.cl-awaiting{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+#cella-studio .cl-timer{position:absolute;inset:auto 0 0;height:3px;z-index:5;background:#fffcf226;pointer-events:none}
+#cella-studio .cl-timer span{display:block;height:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+#cella-studio .cl-about{position:absolute;inset:0;z-index:3;padding:11.6cqw var(--edge) 7.2cqw;background:linear-gradient(90deg,rgba(8,8,7,.98),rgba(8,8,7,.85) 53%,rgba(8,8,7,.25));display:flex;flex-direction:column;justify-content:center;align-items:start;gap:2.6cqw}
+#cella-studio .cl-about h2{font-size:7.6cqw}
+#cella-studio .cl-about p{max-width:52cqw;font-size:clamp(14px,2.17cqw,24px);line-height:1.37;letter-spacing:-.021em}
+#cella-studio .cl-about .cl-pill{margin-top:1.2cqw}
+#cella-studio .cl-about-open .cl-signature,#cella-studio .cl-about-open .cl-jump{visibility:hidden}
+#cella-studio .cl-about-open .cl-info{color:var(--orange)}
+#cella-studio .cl-index{position:relative;z-index:1;padding:6.6cqw var(--edge) 7.15cqw;display:grid;grid-template-columns:32.5% 1fr;column-gap:5.1cqw;align-items:center;isolation:isolate}
+#cella-studio .cl-sign{display:flex;flex-direction:column;align-items:flex-start;gap:1.55cqw;position:relative}
+#cella-studio .cl-sign h2{font-size:7.25cqw;color:var(--rust);z-index:1}
+#cella-studio .cl-printout{position:relative;width:20.2cqw;aspect-ratio:.81;margin-left:3.32cqw;pointer-events:none;transform:rotate(5deg);transition:transform .39s cubic-bezier(.22,.76,.27,1);background:#fffdf5;box-shadow:0 .28cqw .32cqw #3d221715,0 .9cqw 1.95cqw #43200e1c;padding:.8cqw .8cqw 2.2cqw}
+#cella-studio .cl-window{position:relative;width:100%;height:100%;overflow:hidden;background:#33251b}
+#cella-studio .cl-window img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.105);transition:opacity .23s ease,transform .46s cubic-bezier(.2,.7,.25,1)}
+#cella-studio .cl-window .cl-current{opacity:1;transform:scale(1)}
+#cella-studio .cl-window img:nth-child(1){object-position:37% 53%}
+#cella-studio .cl-window img:nth-child(2){object-position:58% 90%}
+#cella-studio .cl-window img:nth-child(3){object-position:62% 78%}
+#cella-studio .cl-window img:nth-child(4){object-position:46% 50%}
+#cella-studio .cl-index.cl-peek .cl-printout{transform:translate(-.7cqw,-.55cqw) rotate(var(--slope,-4deg)) scale(1.045)}
+#cella-studio .cl-list{width:100%;min-width:0;border-top:1px solid var(--line)}
+#cella-studio .cl-link{display:flex;position:relative;align-items:center;justify-content:space-between;gap:1.35cqw;isolation:isolate;min-height:clamp(53px,7.45cqw,90px);border-bottom:1px solid var(--line);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y pinch-zoom}
+#cella-studio .cl-link:before{content:"";position:absolute;inset:-1px -1.38cqw;z-index:-1;background:var(--orange);transform:scaleY(0);transform-origin:bottom;transition:transform .2s cubic-bezier(.16,.66,.29,1)}
+#cella-studio .cl-link .cl-name{font:700 3.95cqw/1.19 var(--tall);text-transform:uppercase;letter-spacing:-.042em;transition:transform .27s cubic-bezier(.18,.66,.2,1)}
+#cella-studio .cl-link .cl-handle{margin-left:auto;color:#564c3d;font:400 clamp(12px,1.46cqw,17px)/1.23 var(--sans);letter-spacing:-.021em;transition:color .16s;text-align:right}
+#cella-studio .cl-link.cl-lit:before,#cella-studio .cl-link:active:before{transform:scaleY(1)}
+#cella-studio .cl-link.cl-lit .cl-name{transform:translateX(.45cqw)}
+#cella-studio .cl-link.cl-lit .cl-handle{color:var(--ink)}
+#cella-studio .cl-work{background:var(--ink);color:var(--cream);padding:6.45cqw 0 7cqw}
+#cella-studio .cl-work-head{display:flex;justify-content:space-between;align-items:center;padding-inline:var(--edge);gap:1.2cqw;margin-bottom:3.6cqw}
+#cella-studio .cl-work-head .cl-ink{font-size:7.5cqw}
+#cella-studio .cl-round [data-lucide]{width:52%;height:52%;transform:rotate(180deg)}
+#cella-studio .cl-previous [data-lucide]{transform:rotate(90deg)}
+#cella-studio .cl-next [data-lucide]{transform:rotate(-90deg)}
+#cella-studio .cl-arrows{display:flex;gap:1cqw;align-items:center}
+#cella-studio .cl-arrows button{border-color:#fef6e764}
+#cella-studio .cl-arrows .cl-next{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+#cella-studio .cl-deck{--span:27.65cqw;--gap:1.92cqw;position:relative;display:flex;gap:var(--gap);align-items:stretch;padding-inline:var(--edge);scroll-padding-inline:var(--edge);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+#cella-studio .cl-deck::-webkit-scrollbar{display:none}
+#cella-studio .cl-deck.cl-grabbing{cursor:grabbing;scroll-snap-type:none}
+#cella-studio .cl-sample{flex:0 0 var(--span);display:block;min-width:0;padding-block:4px;scroll-snap-align:start;touch-action:pan-x pan-y pinch-zoom;-webkit-user-drag:none;user-select:none}
+#cella-studio .cl-art{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:1.15cqw;background:var(--tile);color:var(--paint);aspect-ratio:4/3;width:100%}
+#cella-studio .cl-paddys{--tile:#d0ee83;--paint:#123e2c;--size:22.1;--pen:25;--top:35.9;--low:54.2}
+#cella-studio .cl-merivale{--tile:#ff6b21;--paint:#371812;--size:26;--pen:29;--top:33.6;--low:57.5}
+#cella-studio .cl-milford{--tile:#a8daff;--paint:#112f5c;--size:21;--pen:29;--top:33.2;--low:58.5}
+#cella-studio .cl-kitchenaid{--tile:#ffc3d1;--paint:#a31231;--size:23;--pen:27;--top:34.1;--low:56.8}
+#cella-studio .cl-barangaroo{--tile:#ffcf51;--paint:#482316;--size:20;--pen:22;--top:35.8;--low:55.6}
+#cella-studio .cl-kings{--tile:#c9acff;--paint:#33136f;--size:24;--pen:29;--top:35.8;--low:58.9}
+#cella-studio .cl-art .cl-bill,#cella-studio .cl-art .cl-ink{position:absolute;left:50%;display:block;width:max-content;text-align:center;white-space:nowrap;line-height:1;transform-origin:center;transition:transform .34s cubic-bezier(.2,.78,.28,1)}
+#cella-studio .cl-art .cl-bill{font-family:var(--tall);font-weight:700;font-size:calc(var(--size)*1cqw);letter-spacing:-.045em;text-transform:uppercase;top:calc(var(--top)*1cqw - .952em);transform:translateX(-50%)}
+#cella-studio .cl-art .cl-ink{font-size:calc(var(--pen)*1cqw);top:calc(var(--low)*1cqw - .69444em);transform:translateX(-50%) rotate(var(--tilt))}
+#cella-studio .cl-caption{display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding-top:1.46cqw}
+#cella-studio .cl-caption strong{font:600 clamp(14px,1.95cqw,23px)/1.2 var(--sans);letter-spacing:-.036em;display:block}
+#cella-studio .cl-caption small{display:block;margin-top:.4em;color:#cdc6ba;font:400 clamp(11.5px,1.46cqw,17px)/1.25 var(--sans);letter-spacing:-.015em}
+#cella-studio .cl-play{display:grid;place-items:center;flex:none;color:var(--cream);border:1px solid #fef6e767;width:clamp(28px,3.75cqw,38px);aspect-ratio:1;border-radius:50%;transition:background .2s,color .2s,border-color .2s}
+#cella-studio .cl-play [data-lucide]{width:42%;height:42%;fill:currentColor;margin-left:5%;stroke-width:1.4}
+#cella-studio .cl-end{display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:5.2cqw var(--edge) 4.65cqw;background:var(--orange);color:var(--ink)}
+#cella-studio .cl-end .cl-ink{font-size:8.35cqw;color:var(--ink)}
+#cella-studio .cl-contact{display:flex;align-items:center;gap:2.45cqw}
+#cella-studio .cl-email{display:flex;align-items:center;gap:.47em;font:500 clamp(15px,2.7cqw,30px)/1.24 var(--sans);letter-spacing:-.045em;min-height:44px}
+#cella-studio .cl-email [data-lucide]{width:1em;height:1em}
+#cella-studio .cl-end .cl-round{color:var(--ink);border-color:#0d0d0c99}
+@media(hover:hover){
+ #cella-studio .cl-nav nav :is(a,button):hover{color:var(--orange)}
+ #cella-studio .cl-pill:hover{background:var(--cream);transform:translateY(-2px)}
+ #cella-studio .cl-round:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+ #cella-studio .cl-control:hover{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+ #cella-studio .cl-jump:hover{text-decoration-color:currentColor}
+ #cella-studio .cl-sample:hover .cl-bill{transform:translate(-50%,-3%) scale(1.045)}
+ #cella-studio .cl-sample:hover .cl-ink{transform:translate(-50%,4%) rotate(var(--tilt)) scale(1.035)}
+ #cella-studio .cl-sample:hover .cl-play{background:var(--tile);border-color:var(--tile);color:var(--paint)}
+ #cella-studio .cl-email:hover{text-decoration:underline;text-underline-offset:.2em}
+}
+@media(pointer:coarse){
+ #cella-studio .cl-round{min-width:44px;min-height:44px}
+ #cella-studio .cl-nav .cl-pill,#cella-studio .cl-pill,#cella-studio .cl-control{min-height:44px}
+}
+@container(max-width:700px){
+ #cella-studio :is(.cl-hero,.cl-index,.cl-work,.cl-end){--edge:6%}
+ #cella-studio .cl-deck{--span:35.45cqw;--gap:2.6cqw}
+ #cella-studio .cl-link .cl-name{font-size:4.4cqw}
+ #cella-studio .cl-nav nav{gap:2.5cqw}
+ #cella-studio .cl-sign h2{font-size:7.9cqw}
+ #cella-studio .cl-printout{width:22cqw}
+}
+@container(max-width:565px){
+ #cella-studio :is(.cl-hero,.cl-index,.cl-work,.cl-end){--edge:6.4%}
+ #cella-studio .cl-hero{padding:4.5cqw 6% 6.3cqw;min-height:119cqw}
+ #cella-studio .cl-signature{width:83%}
+ #cella-studio .cl-nav nav{font-size:clamp(12px,3.48cqw,17px);gap:4cqw}
+ #cella-studio .cl-nav .cl-pill{min-height:44px;font-size:clamp(12px,3.38cqw,17px);padding-inline:1.15em;gap:.34em}
+ #cella-studio .cl-jump,#cella-studio .cl-about .cl-pill{min-height:max(44px,11.5cqw);font-size:clamp(14px,4cqw,18px)}
+ #cella-studio .cl-round{width:max(44px,11.35cqw);font-size:clamp(16px,4.9cqw,22px)}
+ #cella-studio .cl-control{font-size:clamp(12px,3.3cqw,16px);min-height:44px}
+ #cella-studio .cl-about{padding-top:21cqw;padding-bottom:10cqw;gap:4cqw;justify-content:center;background:linear-gradient(0deg,rgba(8,8,7,.94),rgba(8,8,7,.76))}
+ #cella-studio .cl-about p{max-width:82cqw;font-size:clamp(15px,4.6cqw,22px)}
+ #cella-studio .cl-about h2{font-size:11.6cqw}
+ #cella-studio .cl-about .cl-pill{margin-top:2.95cqw}
+ #cella-studio .cl-index{display:flex;align-items:stretch;flex-direction:column;padding-top:8cqw;padding-bottom:11.1cqw;gap:5cqw}
+ #cella-studio .cl-sign{flex-direction:row;align-items:center;justify-content:space-between;position:static}
+ #cella-studio .cl-sign h2{font-size:14.9cqw}
+ #cella-studio .cl-printout{width:19cqw;aspect-ratio:.9;padding:1cqw 1cqw 2.3cqw;margin:0 2cqw 0 0;transform:rotate(7deg);z-index:3}
+ #cella-studio .cl-sign{min-height:21.12cqw}
+ #cella-studio .cl-index.cl-peek .cl-printout{position:absolute;top:var(--peek-top);right:8.5cqw;margin:0;width:38cqw;aspect-ratio:.89;padding:1.5cqw 1.5cqw 3.85cqw;transform:translateY(-105%) rotate(var(--slope,-4deg));box-shadow:0 1cqw 2.5cqw #33170033,0 2.5cqw 6cqw #33170017}
+ #cella-studio .cl-link{min-height:max(56px,16.5cqw);gap:2.2cqw}
+ #cella-studio .cl-link:before{inset:-1px -2.9cqw}
+ #cella-studio .cl-link .cl-name{font-size:8.23cqw}
+ #cella-studio .cl-link .cl-handle{font-size:clamp(11px,3.28cqw,16px);max-width:34cqw}
+ #cella-studio .cl-work{padding-block:10.6cqw 11.4cqw}
+ #cella-studio .cl-work-head{margin-bottom:6cqw}
+ #cella-studio .cl-work-head .cl-ink{font-size:12cqw}
+ #cella-studio .cl-arrows{gap:2cqw}
+ #cella-studio .cl-deck{--span:66.1cqw;--gap:3.65cqw}
+ #cella-studio .cl-art{border-radius:2.25cqw}
+ #cella-studio .cl-caption{padding-top:3.3cqw}
+ #cella-studio .cl-caption strong{font-size:clamp(15px,4.4cqw,22px)}
+ #cella-studio .cl-caption small{font-size:clamp(12px,3.52cqw,17px)}
+ #cella-studio .cl-play{width:9.2cqw}
+ #cella-studio .cl-end{display:block;position:relative;padding:8.5cqw var(--edge) 6.9cqw}
+ #cella-studio .cl-end .cl-ink{font-size:15.2cqw}
+ #cella-studio .cl-contact{margin-top:1.3cqw}
+ #cella-studio .cl-contact .cl-email{font-size:5.5cqw}
+ #cella-studio .cl-contact .cl-round{position:absolute;right:var(--edge);top:50%;transform:translateY(-50%)}
+}
+#cella-studio .cl-strip{display:flex;align-items:center;padding:2.35cqw 0 2.35cqw var(--edge);gap:3.5cqw}
+#cella-studio .cl-strip-start{display:flex;flex:none;flex-direction:column;align-items:flex-start;gap:1cqw}
+#cella-studio .cl-strip h2{font:600 clamp(16px,1.75cqw,25px)/1.12 var(--sans);letter-spacing:-.035em}
+#cella-studio .cl-brand-actions{display:flex;align-items:center;gap:.8cqw}
+#cella-studio .cl-view-all{min-height:44px;font:500 clamp(14px,1.25cqw,17px)/1.15 var(--sans);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.32em}
+#cella-studio .cl-motion{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:15px}
+#cella-studio .cl-motion span{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:32px;height:32px}
+#cella-studio .cl-motion [data-lucide]{width:13px;height:13px;fill:currentColor}
+#cella-studio .cl-rails{flex:1;display:grid;min-width:0;grid-template-columns:minmax(0,1fr);row-gap:clamp(5px,1.05cqw,20px)}
+#cella-studio .cl-conveyor{min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent);display:flex;touch-action:pan-x pan-y pinch-zoom}
+#cella-studio .cl-conveyor:focus-within{mask:none}
+#cella-studio .cl-conveyor::-webkit-scrollbar{display:none}
+#cella-studio .cl-track,#cella-studio .cl-emblem{background:var(--cream)}
+#cella-studio .cl-track{display:flex;align-items:center;flex:none}
+#cella-studio .cl-emblem{--mark-size:clamp(1px,.113cqw,1.65px);display:grid;place-items:center;min-height:max(66px,6.85cqw);padding-inline:clamp(17px,2.2cqw,42px);flex:none;touch-action:pan-x pan-y pinch-zoom;user-select:none}
+#cella-studio .cl-emblem img{width:calc(var(--mark-width,94) * var(--mark-size));height:calc(var(--mark-height,49) * var(--mark-size));max-width:none;object-fit:contain;mix-blend-mode:multiply;transition:transform .2s}
+#cella-studio .cl-emblem:focus-visible{outline:3px solid var(--rust);outline-offset:-3px;border-radius:6px}
+#cella-studio .cl-emblem:active img{transform:scale(.94)}
+#cella-studio .mark-script{--mark-width:111;--mark-height:51}
+#cella-studio .mark-wide{--mark-width:113}
+#cella-studio .mark-lettered{--mark-width:89;--mark-height:44}
+#cella-studio .mark-long{--mark-width:133}
+#cella-studio .mark-compact{--mark-width:72;--mark-height:37}
+#cella-studio .mark-short{--mark-width:83}
+#cella-studio .mark-small{--mark-width:60}
+#cella-studio .mark-seal{--mark-width:65;--mark-height:53}
+#cella-studio .mark-panel{--mark-width:64;--mark-height:54}
+#cella-studio .mark-dark{--mark-width:95;--mark-height:48}
+#cella-studio .mark-tall{--mark-width:63;--mark-height:62}
+#cella-studio :is(.mark-panel,.mark-seal,.mark-dark) img{mix-blend-mode:normal;border-radius:5px}
+#cella-studio .mark-dark img{padding:calc(6 * var(--mark-size)) calc(8 * var(--mark-size));background:#101010}
+#cella-studio .mark-klook-brand{--mark-width:94;--mark-height:36}
+#cella-studio .mark-star{--mark-width:43;--mark-height:43}
+#cella-studio .mark-retreat{--mark-width:56;--mark-height:49}
+#cella-studio .mark-crown{--mark-width:62;--mark-height:43}
+#cella-studio .mark-cirque{--mark-width:69;--mark-height:61}
+#cella-studio .mark-shiomi{--mark-width:94;--mark-height:59}
+#cella-studio .mark-upstate{--mark-width:104;--mark-height:33}
+#cella-studio .mark-vivid{--mark-width:97;--mark-height:42}
+#cella-studio .mark-joji{--mark-width:73;--mark-height:44}
+#cella-studio :is(.mark-upstate,.mark-vivid,.mark-joji) img{mix-blend-mode:normal;border-radius:4px}
+#cella-studio .mark-vivid img{padding:calc(5 * var(--mark-size)) calc(8 * var(--mark-size));background:#114fc9}
+#cella-studio .cl-all{display:block;padding-right:var(--edge);padding-bottom:4cqw}
+#cella-studio .cl-all .cl-strip-start{flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:1.8cqw}
+#cella-studio .cl-all h2 br{display:none}
+#cella-studio .cl-all .cl-rails{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+#cella-studio .cl-all .cl-conveyor,#cella-studio .cl-all .cl-track{display:contents}
+#cella-studio .cl-all .cl-emblem{--mark-size:clamp(.83px,.1cqw,1.5px);min-width:0;padding:clamp(14px,1.7cqw,26px) 5% clamp(13px,1.3cqw,21px);border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(60px,6.6cqw,105px) auto;gap:9px;text-align:center}
+#cella-studio .cl-all .cl-emblem img{max-width:100%;max-height:100%}
+#cella-studio .cl-all .cl-emblem:after{content:attr(data-brand);align-self:start;font:500 clamp(14px,1.14cqw,18px)/1.25 var(--sans);letter-spacing:-.015em}
+#cella-studio .cl-all .cl-emblem[href]:is(:hover,:focus-visible):after,#cella-studio .cl-view-all:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--rust)}
+@container(max-width:900px){
+ #cella-studio .cl-all .cl-rails{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container(max-width:660px){
+ #cella-studio .cl-all .cl-rails{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container(max-width:365px){
+ #cella-studio .cl-all .cl-rails{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#cella-studio .cl-top-shop span+span{display:none}
+#cella-studio .cl-drive{--tile:#ffca89;--paint:#412313;--size:20;--pen:30;--top:34;--low:56}
+#cella-studio .cl-dubai{--tile:#99ddff;--paint:#133361;--size:28;--pen:26;--top:34;--low:57}
+#cella-studio .cl-yumcha{--tile:#f8b3b7;--paint:#172662;--size:28;--pen:31;--top:34;--low:57}
+#cella-studio .cl-lamb{--tile:#9be7cf;--paint:#0e3e3a;--size:26;--pen:26;--top:34;--low:57}
+#cella-studio .cl-vibe{--tile:#ffdf90;--paint:#492605;--size:23;--pen:25;--top:34;--low:54.5}
+#cella-studio .cl-milk{--tile:#d0c1fa;--paint:#282641;--size:16.5;--pen:28;--top:34;--low:54}
+#cella-studio .cl-beef{--tile:#ff8a53;--paint:#461304;--size:26;--pen:29;--top:34;--low:57.6}
+#cella-studio .cl-quest{--tile:#9cdef0;--paint:#143954;--size:24;--pen:30;--top:33.5;--low:57}
+#cella-studio .cl-wing{--tile:#ffaac1;--paint:#542037;--size:18.6;--pen:29;--top:33;--low:54}
+#cella-studio .cl-goog{--tile:#c8ec92;--paint:#154329;--size:26;--pen:29;--top:34;--low:57}
+#cella-studio .cl-work{padding-bottom:4.8cqw}
+#cella-studio .cl-partner{padding:3.3cqw var(--edge) 5cqw;display:grid;grid-template-columns:1fr auto;column-gap:4cqw;align-items:center;position:relative;background:var(--ink);color:var(--cream)}
+#cella-studio .cl-partner:before{position:absolute;top:0;left:var(--edge);right:var(--edge);height:1px;background:#514a43;content:""}
+#cella-studio .cl-partner .cl-ink{font-size:5.4cqw}
+#cella-studio :is(.cl-partner,.cl-copy,.cl-letter,.cl-book) p{font:400 clamp(16px,1.85cqw,24px)/1.4 var(--sans);letter-spacing:-.023em;max-width:39ch}
+#cella-studio .cl-partner p{margin-top:.8cqw}
+#cella-studio #cl-gate{grid-column:1/-1;margin-top:3cqw;background:var(--cream);color:var(--ink);padding:3.5cqw}
+#cella-studio #cl-gate h3{font-size:clamp(32px,5cqw,80px)}
+#cella-studio #cl-gate p{max-width:44ch}
+#cella-studio .cl-ask{display:inline-flex;align-items:center;min-height:44px;font-weight:bold;text-decoration:underline;text-underline-offset:3px;margin-right:15px}
+#cella-studio .cl-journey,#cella-studio .cl-letter{display:grid;grid-template-columns:48% 47%;justify-content:space-between;align-items:center;padding:7.8cqw var(--edge)}
+#cella-studio .cl-postcard{position:relative;aspect-ratio:1.09}
+#cella-studio .cl-postcard img{position:absolute;object-fit:cover;border:.67cqw solid #fffcf5;box-shadow:0 1.1cqw 2.4cqw #471e0029;transition:transform .3s}
+#cella-studio .cl-postcard img:first-child{top:3%;left:3%;width:62%;height:93%;transform:rotate(-7deg);object-position:51% 68%}
+#cella-studio .cl-postcard img+img{bottom:4%;right:1%;width:47%;height:53%;transform:rotate(8deg);object-position:64% 86%}
+#cella-studio .cl-journey:hover .cl-postcard img:first-child{transform:rotate(-10deg) translateY(-3%)}
+#cella-studio .cl-journey:hover .cl-postcard img+img{transform:rotate(11deg) translate(2%,2%)}
+#cella-studio .cl-eyebrow{font:600 clamp(12px,1.25cqw,16px)/1 var(--sans)!important;text-transform:uppercase;letter-spacing:.1em!important}
+#cella-studio .cl-copy{scroll-margin-top:clamp(40px,10cqw,170px)}
+#cella-studio .cl-copy h2{font-size:7.1cqw;margin-block:1.1cqw 1.4cqw}
+#cella-studio .cl-offer{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:clamp(16px,1.75cqw,35px) 0}
+#cella-studio .cl-offer+.cl-offer{border-bottom:1px solid var(--line)}
+#cella-studio .cl-store{font:400 clamp(14px,1.21cqw,20px)/1.35 var(--sans);letter-spacing:-.018em;display:grid;gap:.44em;align-content:center;min-height:46px}
+#cella-studio .cl-offer-title{font:700 clamp(22px,2.77cqw,54px)/1.15 var(--tall);letter-spacing:-.032em;text-transform:uppercase;display:flex;align-items:center;gap:.3em;transition:color .18s}
+#cella-studio .cl-offer-title svg[data-lucide]{width:.58em;height:.58em;color:var(--rust);transition:transform .2s}
+#cella-studio .cl-coupon{display:inline-flex;align-items:stretch;min-height:46px;border-radius:10px;background:var(--orange);color:var(--ink);font:700 clamp(14px,1.27cqw,19px)/1.2 var(--sans);transition:color .18s,background .18s;white-space:nowrap}
+#cella-studio .cl-token{display:flex;align-items:center;justify-content:center;letter-spacing:-.01em;padding:.98em .96em;-webkit-user-select:all;user-select:all}
+#cella-studio .cl-clip{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:2px;border-left:1px dashed currentColor;min-width:4.2em;padding:.49em .45em;font-size:max(12px,.78em);font-weight:600}
+#cella-studio .cl-clip svg[data-lucide]{width:1.34em;height:1.34em}
+#cella-studio .cl-clip svg[data-lucide="check"],#cella-studio .cl-done svg[data-lucide="copy"]{display:none}
+#cella-studio .cl-coupon.cl-done{background:var(--ink);color:var(--cream)}
+#cella-studio .cl-done svg[data-lucide="check"]{display:block}
+#cella-studio .cl-copy .cl-feedback{font-size:1rem;line-height:1.45;color:var(--rust);margin-top:1rem}
+#cella-studio .cl-feedback:empty,#cella-studio .cl-feedback.cl-announcement{clip-path:inset(50%);position:absolute;white-space:nowrap;width:1px;height:1px;overflow:hidden}
+#cella-studio .cl-copy :focus-visible{outline:3px solid var(--rust);outline-offset:5px}
+@media(hover:hover){
+ #cella-studio .cl-coupon:hover{background:var(--ink);color:var(--cream)}
+ #cella-studio .cl-store:hover .cl-offer-title{color:var(--rust)}
+ #cella-studio .cl-store:hover svg{transform:translate(9%,-9%)}
+}
+@container(min-width:566px) and (max-width:1080px){
+ #cella-studio .cl-offer{align-items:flex-start;flex-direction:column;gap:12px}
+ #cella-studio .cl-store{gap:6px}
+ #cella-studio .cl-offer-title{font-size:3.6cqw}
+}
+#cella-studio :is(.cl-journey,.cl-letter) .cl-pill{margin-top:2.4cqw;min-height:44px}
+#cella-studio :is(.cl-copy,.cl-book) small{font:400 clamp(12px,1.37cqw,17px)/1.32 var(--sans);display:block;margin-top:1.35cqw;color:#6b5543}
+#cella-studio .cl-guides{margin-inline:var(--edge);border-top:1px solid var(--line);padding:4.4cqw 0 7cqw}
+#cella-studio .cl-guides h2{font-size:7.8cqw;margin-bottom:3.4cqw}
+#cella-studio .cl-editions{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+#cella-studio .cl-cover{position:relative;isolation:isolate;overflow:hidden;color:var(--cream);border-radius:1.2cqw;padding:2.65cqw 2.45cqw 3.1cqw;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.45;margin-bottom:2cqw}
+#cella-studio .cl-date .cl-cover{background:#411b14}
+#cella-studio .cl-market .cl-cover{background:#25482c}
+#cella-studio .cl-cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#180802ab,transparent 73%),url(/cella/v5/dinner.webp) center 52%/cover;opacity:.71;transition:transform .5s}
+#cella-studio .cl-market .cl-cover:before{background:linear-gradient(0deg,#14230099,#11280027),url(/cella/v5/basket.webp) center/cover}
+#cella-studio .cl-book h3{font:700 5.4cqw/1 var(--tall);letter-spacing:-.03em;text-transform:uppercase}
+#cella-studio .cl-tag{position:absolute;right:2.3cqw;top:1.8cqw;background:var(--orange);color:var(--ink);transform:rotate(9deg);display:grid;place-items:center;border-radius:50%;width:6.2cqw;aspect-ratio:1;font:700 1.9cqw/1 var(--tall)}
+#cella-studio .cl-market .cl-tag{background:#d0ee83}
+#cella-studio .cl-book details{margin-top:1.7cqw;border-block:1px solid var(--line)}
+#cella-studio .cl-book summary{display:flex;justify-content:space-between;align-items:center;font-size:clamp(15px,1.8cqw,23px);font-weight:600;letter-spacing:-.028em;min-height:clamp(48px,5.8cqw,88px);list-style:none}
+#cella-studio summary::-webkit-details-marker{display:none}
+#cella-studio .cl-book summary:after{content:"+";font-size:1.56em;font-weight:400}
+#cella-studio .cl-book details[open] summary:after{content:"−"}
+#cella-studio .cl-inside{padding:1cqw 0 2.3cqw;display:grid;gap:12px;font-size:clamp(16px,1.85cqw,24px)}
+#cella-studio .cl-inside span{font-size:.86em;color:#614c3b}
+#cella-studio .cl-letter{background:var(--orange);color:var(--ink);padding-block:5.2cqw}
+#cella-studio .cl-letter .cl-print{font-size:8.05cqw}
+#cella-studio .cl-letter .cl-ink{font-size:7.37cqw;margin:-.17em 0 0 7.5cqw}
+#cella-studio .cl-letter .cl-pill{background:var(--ink);color:var(--cream)}
+@media(hover:hover){
+ #cella-studio .cl-emblem[href]:hover img{transform:scale(1.06)}
+ #cella-studio .cl-motion:hover span{background:var(--ink);color:var(--cream)}
+ #cella-studio .cl-book:hover .cl-cover:before{transform:scale(1.05)}
+ #cella-studio .cl-letter .cl-pill:hover{background:var(--cream);color:var(--ink)}
+ #cella-studio .cl-journey .cl-pill:hover{background:var(--ink);color:var(--cream)}
+}
+@container(max-width:565px){
+ #cella-studio .cl-nav nav .cl-top-analytics,#cella-studio .cl-top-shop span:first-child{display:none}
+ #cella-studio .cl-top-shop span+span{display:inline}
+ #cella-studio .cl-nav nav{gap:3.25cqw}
+ #cella-studio .cl-strip{display:block;padding:4cqw 0 5cqw;--edge:6.4%}
+ #cella-studio .cl-strip-start{flex-direction:row;align-items:center;justify-content:space-between;padding-inline:var(--edge) 4%}
+ #cella-studio .cl-strip-start h2{font-size:clamp(15px,4cqw,21px)}
+ #cella-studio .cl-strip-start br{display:none}
+ #cella-studio .cl-brand-actions{gap:2cqw}
+ #cella-studio .cl-rails{margin-top:2cqw;row-gap:1.8cqw}
+ #cella-studio .cl-emblem{--mark-size:clamp(.87px,.246cqw,1.06px);min-height:clamp(60px,16cqw,80px);padding-inline:4.6cqw}
+ #cella-studio .cl-all{padding:4cqw var(--edge) 6cqw}
+ #cella-studio .cl-all .cl-strip-start{padding-inline:0}
+ #cella-studio .cl-all .cl-emblem{padding-inline:5%}
+ #cella-studio :is(.cl-partner,.cl-journey,.cl-letter,.cl-guides){--edge:6.4%}
+ #cella-studio .cl-work{padding-bottom:8.8cqw}
+ #cella-studio .cl-partner{grid-template-columns:1fr;padding-block:7.6cqw 10cqw;justify-items:start;row-gap:5.5cqw}
+ #cella-studio .cl-partner .cl-ink{font-size:11cqw}
+ #cella-studio .cl-partner p{margin-top:3cqw}
+ #cella-studio #cl-gate{padding:5cqw;margin-top:0}
+ #cella-studio #cl-gate>span{display:block}
+ #cella-studio .cl-journey,#cella-studio .cl-letter{grid-template-columns:1fr;gap:7cqw;padding-block:10.8cqw}
+ #cella-studio .cl-postcard{width:90%;justify-self:center}
+ #cella-studio .cl-postcard img{border-width:1.3cqw}
+ #cella-studio .cl-copy h2{font-size:14.3cqw;margin-block:4cqw 3.4cqw}
+ #cella-studio .cl-offer{padding-block:5cqw}
+ #cella-studio .cl-offer-title{font-size:clamp(20px,5.7cqw,29px)}
+ #cella-studio .cl-store{font-size:14px}
+ #cella-studio .cl-token{padding-inline:.68em}
+ #cella-studio :is(.cl-copy,.cl-book) small{margin-top:3cqw}
+ #cella-studio :is(.cl-journey,.cl-letter) .cl-pill{margin-top:5.3cqw}
+ #cella-studio .cl-guides{padding-block:9cqw 12cqw}
+ #cella-studio .cl-guides h2{font-size:14cqw;margin-bottom:7cqw}
+ #cella-studio .cl-editions{grid-template-columns:1fr;gap:11cqw}
+ #cella-studio .cl-book details{margin-top:3.5cqw}
+ #cella-studio .cl-cover{border-radius:2.4cqw;padding:5.5cqw;margin-bottom:4.6cqw}
+ #cella-studio .cl-book h3{font-size:11.2cqw}
+ #cella-studio .cl-tag{font-size:4.3cqw;width:14cqw;top:4cqw;right:5cqw}
+ #cella-studio .cl-inside{padding:3cqw 0 5cqw}
+ #cella-studio .cl-letter .cl-print{font-size:16cqw}
+ #cella-studio .cl-letter .cl-ink{font-size:14.5cqw;margin-left:16cqw}
+}
+@container(max-width:462px){
+ #cella-studio .cl-offer{flex-direction:column;align-items:stretch;gap:13px}
+ #cella-studio .cl-coupon{align-self:flex-start}
+ #cella-studio .cl-store{gap:6px}
+ #cella-studio .cl-offer-title{font-size:27px}
+ #cella-studio .cl-token{padding-inline:1em}
+}
+@media(prefers-reduced-motion:reduce){
+ #cella-studio *,#cella-studio *:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+#cella-studio .cl-book a.cl-sale{margin-top:1.2rem}
+#cella-studio .cl-book a.cl-sale:hover{background:var(--ink);color:var(--cream)}

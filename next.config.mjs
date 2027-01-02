@@ -8,6 +8,7 @@ const nextConfig = {
   async redirects() {
     // The work index and case studies are retired. Honour existing links.
     return [
+      { source: "/analytics", destination: "https://hey-cella-portfolio-ribbon.cella-bava.chatgpt.site/analytics", permanent: false },
       { source: "/portfolio", destination: "/", permanent: true },
       { source: "/projects/:path*", destination: "/", permanent: true },
     ]
